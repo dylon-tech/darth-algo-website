@@ -1,10 +1,10 @@
 import type { CampaignAttribution } from './campaign-attribution';
 
 // Exact public destinations only. Never collect query strings or arbitrary paths.
-export const acquisitionPaths = new Set(['/', '/links', '/compare', '/alternatives', '/start', '/products/scalper', '/products/swing', '/products/pro', '/black-friday']);
+export const acquisitionPaths = new Set(['/', '/links', '/compare', '/alternatives', '/start', '/products/scalper', '/products/swing', '/products/pro', '/black-friday', '/education', '/education/tradingview-setup', '/education/read-swing-chart', '/education/tradingview-alerts']);
 const sources = new Set(['x','instagram','threads','whop','tiktok','youtube','facebook','reddit','telegram','email','affiliate','search','ads','social']);
-const campaigns = new Set(['default','welcome25','links','tool-comparison','black-friday-2026']);
-const contents = new Set(['','profile','link_in_bio','caption','bio','welcome_test']);
+const campaigns = new Set(['default','welcome25','links','tool-comparison','black-friday-2026','chart-breakdown-2026','chart_clarity']);
+const contents = new Set(['','profile','link_in_bio','caption','bio','welcome_test','context','skip','tool-fit','setup','alerts']);
 export type AcquisitionLabels = {source:string;campaign:string;content:string};
 export function acquisitionLabels(value: Pick<CampaignAttribution,'source'|'campaign'|'content'> | null): AcquisitionLabels {
   if (!value || !sources.has(value.source)) return {source:'unknown',campaign:'unknown',content:''};

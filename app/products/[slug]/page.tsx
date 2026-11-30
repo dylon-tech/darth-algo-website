@@ -57,14 +57,23 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       <SiteHeader />
 
-      <ProductSpotlight product={product.slug} eyebrow={product.name}
+      <ProductSpotlight product={product.slug} actionsFirst={product.slug === "swing"} eyebrow={product.name}
         title={{ scalper: "Keep pace. Keep your plan.", swing: "See beyond the next candle.", pro: "Two trading styles. One Pro." }[product.slug]}
         description={{ scalper: "Short-term signals, trend context and planned levels for your active sessions.", swing: "Broader trend context, selective signals and a visible plan for the bigger move.", pro: "Scalper for the session. Swing for the broader move. Get both in one subscription." }[product.slug]}>
         {checkout && <a href={checkout} className="product-primary">{product.slug === "swing" ? "Start 2-Day Free Trial" : `Get ${product.shortName} Access`} <ArrowRight size={17} /></a>}
-        <Link href="/compare" className="product-secondary">Compare the tools</Link>
-        <p className="product-terms">{product.price} {product.cadence}. {product.slug === "swing" && "Trial starts at checkout; continues monthly unless canceled. "}Access is processed using your exact TradingView username. <Link href="/support" className="underline underline-offset-4">Setup and access help</Link>.</p>
+        <Link href={product.slug === "swing" ? "/start" : "/compare"} className="product-secondary">{product.slug === "swing" ? "See the chart walkthrough" : "Compare the tools"}</Link>
+        <p className="product-terms">{product.price} {product.cadence}. {product.slug === "swing" && "Trial starts at checkout; continues monthly unless canceled. "}Access is processed using your exact TradingView username. <Link href="/education/tradingview-setup" className="underline underline-offset-4">See the setup guide</Link>.</p>
         {checkout && <TradingViewUsernameHelp />}
       </ProductSpotlight>
+
+      {product.slug === "swing" && <section className="border-b border-white/10 bg-[#0c0d12] py-9" aria-labelledby="swing-first-session">
+        <div className="section-shell grid gap-7 lg:grid-cols-[.85fr_1.15fr]">
+          <div><p className="product-eyebrow">Your first session</p><h2 id="swing-first-session" className="mt-3 text-2xl font-black sm:text-3xl">Get set up. Read one chart.</h2><p className="mt-3 text-sm leading-7 text-zinc-400">Use the trial to check how Swing fits your own process. Start with a recorded example before making a trading decision.</p></div>
+          <ol className="grid gap-3 sm:grid-cols-3">
+            {[["01", "Use your username", "Enter the exact TradingView account where you want access.", "/education/tradingview-setup#username"], ["02", "Add Swing", "Open Indicators → Invite-only scripts once access is active.", "/education/tradingview-setup#add-to-chart"], ["03", "Read the layers", "Review context, the signal, and its entry, stop and targets.", "/education/read-swing-chart"]].map(([number,title,copy,href]) => <li key={number}><Link href={href} className="block h-full rounded-lg border border-white/10 bg-white/[.025] p-5 transition hover:border-rose-400/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose-300"><span className="text-xs font-bold text-rose-300">{number}</span><h3 className="mt-3 text-base font-bold">{title} →</h3><p className="mt-2 text-sm leading-6 text-zinc-400">{copy}</p></Link></li>)}
+          </ol>
+        </div>
+      </section>}
 
       <section className="py-20 sm:py-28">
         <div className="section-shell grid gap-12 lg:grid-cols-[0.72fr_1.28fr]">

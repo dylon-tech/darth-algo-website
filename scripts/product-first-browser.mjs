@@ -7,7 +7,8 @@ const port = 3241, origin = `http://127.0.0.1:${port}`;
 const server = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '-p', String(port)], {
   stdio: 'inherit', env: { ...process.env, DATABASE_URL: '', AI_OS_ENABLED: 'false', AI_OS_AI_ENABLED: 'false', AI_OS_AUTONOMY_ENABLED: 'false' },
 });
-const routes = ['/', '/alternatives', '/compare', '/products/scalper', '/products/swing', '/products/pro', '/links', '/education', '/indicators', '/start', '/community', '/affiliates', '/about-darth-algo', '/support'];
+const guideRoutes = ['/education/tradingview-setup', '/education/read-swing-chart', '/education/tradingview-alerts'];
+const routes = ['/', '/alternatives', '/compare', '/products/scalper', '/products/swing', '/products/pro', '/links', '/education', ...guideRoutes, '/indicators', '/start', '/community', '/affiliates', '/about-darth-algo', '/support'];
 const checkoutPaths = { scalper: '/14AfZi4T5fRidqS2oc6kg03', swing: '/28EcN699l8oQ9aC5Ao6kg02', pro: '/4gM8wQfxJ6gI1IabYM6kg05' };
 const errors = [], checks = [], diagnostics = [];
 let browser;
@@ -50,7 +51,12 @@ try {
       if (await explorer.count()) {
         const image = explorer.locator('figure img').first();
         assert.ok(await image.evaluate(img => img.complete && img.naturalWidth > 0), path + ' real chart loaded');
-        assert.ok((await image.boundingBox()).y < height * .65, path + ' product visible in first screen');
+        const trialActions = page.locator('[data-product-spotlight] .product-actions-first');
+        if (await trialActions.count()) {
+          const primary = await trialActions.locator('.product-primary').boundingBox();
+          assert.ok(primary.y >= 0 && primary.y + primary.height <= height, path + ' trial action entirely in first screen');
+          assert.ok((await image.boundingBox()).y < height, path + ' real product begins in first screen');
+        } else assert.ok((await image.boundingBox()).y < height * .65, path + ' product visible in first screen');
         const controls = explorer.getByRole('group').getByRole('button');
         for (let i = 0; i < 3; i++) {
           await controls.nth(i).click();
@@ -77,7 +83,19 @@ try {
         assert.ok(links.length >= 2, 'Top and bottom selected-product CTA');
         for (const href of links) assert.equal(new URL(href).pathname, checkoutPaths[slug]);
       }
-      if (['/', '/alternatives', '/links', '/products/pro', '/compare', '/education'].includes(path)) {
+      if (guideRoutes.includes(path)) {
+        const guideImages = page.locator('main figure img');
+        for (let i = 0; i < await guideImages.count(); i++) {
+          const image = guideImages.nth(i);
+          await image.scrollIntoViewIfNeeded();
+          const handle = await image.elementHandle();
+          await page.waitForFunction(img => img.complete && img.naturalWidth > 0, handle);
+          await handle.dispose();
+          await image.locator('xpath=ancestor::figure').screenshot({ path: `artifacts/product-first/${name}-${path.split('/').pop()}-figure-${i + 1}.png` });
+        }
+        assert.ok(await page.getByRole('link', { name: 'Open the walkthrough →', exact: true }).count(), path + ' useful next step');
+      }
+      if (['/', '/alternatives', '/links', '/products/swing', '/products/pro', '/compare', '/education', ...guideRoutes].includes(path)) {
         await page.evaluate(() => scrollTo(0, 0));
         await page.screenshot({ path: `artifacts/product-first/${name}-${path === '/' ? 'home' : path.slice(1).replaceAll('/', '-')}.png`, fullPage: false });
       }
@@ -121,7 +139,7 @@ try {
       assert.ok(await page.locator(`#${id} a[href*="${checkoutPaths[slug]}"]`).count());
     }
     await page.setViewportSize({ width: 320, height: 700 });
-    for (const path of ['/alternatives', '/products/swing', '/links']) {
+    for (const path of ['/', '/alternatives', '/products/swing', '/links', ...guideRoutes]) {
       phase = `narrow route ${path}`;
       await page.goto(origin + path, { waitUntil: 'networkidle' }); assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), path + ' narrow screen');
     }
@@ -135,5 +153,5 @@ try {
   await writeFile('artifacts/product-first/diagnostics.json', JSON.stringify({ errors, diagnostics, checks }, null, 2));
   assert.deepEqual(errors, []);
   await writeFile('artifacts/product-first/report.json', JSON.stringify({ result: 'PASS', checks, attribution: ['threads', 'whop', 'search', 'existing affiliate reference'], productionWrites: 0, externalNavigations: 0 }, null, 2));
-  console.log('PASS product-first Chromium + WebKit, 320/390/1280 widths, chart/dialog controls, selected checkout, no-JS and attribution.');
+  console.log('PASS product-first Chromium + WebKit, 320/390/1280 widths, first-screen trial path, guide images, chart/dialog controls, selected checkout, no-JS and attribution.');
 } finally { await browser?.close(); server.kill('SIGTERM'); }
