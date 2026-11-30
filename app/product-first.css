@@ -46,6 +46,7 @@
 .indicator-dialog-scroll { max-height: 68dvh; overflow: auto; background: #090b10; }
 .indicator-dialog-scroll img { display: block; width: auto; max-width: none; height: auto; margin: auto; }
 .product-spotlight-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 24px; }
+.product-actions-first { margin-top: 0; margin-bottom: 28px; }
 .product-primary, .product-secondary { display: inline-flex; justify-content: center; align-items: center; gap: 10px; min-height: 48px; padding: 12px 22px; border: 1px solid transparent; border-radius: 6px; font-size: 14px; font-weight: 750; }
 .product-primary { background: #ed2439; color: white; }
 .product-primary:hover { background: #ff3046; }

@@ -61,14 +61,15 @@ export function IndicatorExplorer({ product = "pro", priority = false }: { produ
   </div>;
 }
 
-export default function ProductSpotlight({ eyebrow, title, description, product = "pro", children, id }: {
-  eyebrow: string; title: string; description: string; product?: ProductSlug; children?: ReactNode; id?: string;
+export default function ProductSpotlight({ eyebrow, title, description, product = "pro", children, id, actionsFirst = false }: {
+  eyebrow: string; title: string; description: string; product?: ProductSlug; children?: ReactNode; id?: string; actionsFirst?: boolean;
 }) {
   return <section id={id} className="product-spotlight" data-product-spotlight>
     <div className="section-shell">
       <div className="product-spotlight-intro"><p className="product-eyebrow">{eyebrow}</p><h1>{title}</h1><p className="product-spotlight-copy">{description}</p></div>
+      {actionsFirst && children && <div className="product-spotlight-actions product-actions-first">{children}</div>}
       <IndicatorExplorer product={product} priority />
-      {children && <div className="product-spotlight-actions">{children}</div>}
+      {!actionsFirst && children && <div className="product-spotlight-actions">{children}</div>}
       <p className="product-proof-note">Actual indicator screenshots. Not live signals or guaranteed results.</p>
     </div>
   </section>;

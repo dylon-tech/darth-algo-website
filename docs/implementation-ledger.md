@@ -357,3 +357,12 @@ PR155 merged at `5aac085428bc421df3534b1764c2c7f78584bb32`; production deploymen
 Validation: Business, HQ World and iPhone workflows passed on PR head `3aaf43854b3d26c9aeee77bf53d3ea4ffaac176c`. WebKit tested 320, 390, 430, 768 and 1280 pixels with synthetic API fixtures. This is not physical-iPhone or authenticated-production acceptance. Production owner route returns 200; private finance/content/inbox/media endpoints reject anonymous requests; `/__qa` returns 404.
 
 Remaining live gate: secure owner device login, actual usage-ledger/preflight readback, hosted image/video generation and private preview/return-after-close tests. Do not activate or call a buffer complete from drafts or simulated jobs. Current source catalog, v15 editing fidelity, website Gmail, provider-confirmed access and social execution still require work or verification. Preserve both November publication records and never retry an unknown provider outcome blindly. Existing rendering and recurring AI spending limits remain unchanged.
+
+
+## Trial journey, setup guides and acquisition outcomes — November 30, 2026
+
+DA-GROWTH-20261130-WEB-v1; Darth Algo Operations 1.2.0. Founder authorized the growth plan. Homepage/Swing trial entry now appears before the recorded chart, with unchanged two-day trial/renewal terms and Stripe links. Three searchable guides teach genuine setup, Swing display interpretation and TradingView alerts. Support and purchase-success link to visual setup; username-help copy makes the brand username clearly an example.
+
+The owner Acquisition panel exposes existing tagged first-paid/trial-to-paid invoice results with unavailable/partial coverage and no invented matched conversion rate. Same-source page observations are combined in the source chart. The current privacy-preserving collector accepts only fixed new guide routes and campaign labels. No customer data, new outbound send, price, entitlement, credential, or scheduling change.
+
+TypeScript/build and targeted acquisition, campaign and analytics presentation regressions passed. Initial local browser QA was blocked by a missing binary and denied official browser download; deployment/visual readback is a separate gate. Scope, sources, source provenance, measured limits and rollback are in docs/growth-journey-20261130.md. This ledger entry is not a live-release or growth-outcome claim.

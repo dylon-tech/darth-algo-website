@@ -59,6 +59,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.7,
     },
+    ...["tradingview-setup", "read-swing-chart", "tradingview-alerts"].map(slug => ({
+      url: `${siteUrl}/education/${slug}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
     {
       url: `${siteUrl}/community`,
       changeFrequency: "weekly",

@@ -646,9 +646,10 @@ export default function Home() {
       </div>
 
 
-      <ProductSpotlight id="top" eyebrow="Darth Algo · TradingView indicators" title="See the setup. Plan the trade." description="Buy/sell signals, trend context and planned levels. Explore the real tools built for your trading rhythm.">
-        <Link href="/products/pro" className="product-primary">Explore Pro — $29/month <ArrowRight size={17} /></Link>
-        <p className="product-terms">Scalper + Swing with Pro. Prefer one style? Compare all plans below, including the 2-day Swing trial.</p>
+      <ProductSpotlight id="top" product="swing" actionsFirst eyebrow="Darth Algo · TradingView indicators" title="See the setup. Try it on your chart." description="Read the signals, trend context and planned levels on a real Swing example. Then see how the tool fits your trading routine.">
+        <Link href="/products/swing" className="product-primary">Try Swing free for 2 days <ArrowRight size={17} /></Link>
+        <Link href="/start" className="product-secondary">Walk through a real chart</Link>
+        <p className="product-terms">2 days free, then $14.99/month unless canceled. Trial starts at checkout. Prefer faster setups or both tools? <Link href="/compare" className="underline underline-offset-4">Compare Scalper, Swing and Pro</Link>.</p>
       </ProductSpotlight>
 
       <section id="system" className="immersive-section relative z-10 py-24 sm:py-32">
