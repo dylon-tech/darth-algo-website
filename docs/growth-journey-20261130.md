@@ -60,6 +60,10 @@ No future attribution, activation speed, conversion lift, or current account-wid
 
 The initial local Chromium wrapper had no installed binary. The official Playwright download returned network 403. A real desktop/mobile pixel pass remains to be completed using an accessible deployment preview; local automated pixel acceptance is not claimed.
 
+The existing Chromium/WebKit CI browser journey now also checks all three guide routes, loaded genuine images, screenshot artifacts, 320px overflow, and the trial CTA entirely within the first viewport. For the two trial-first heroes it preserves the requirement that the real chart begins in the first screen. Execution results must be read separately from this test definition.
+
+Preview attempts on November 30 from reviewed commit c11290b3e83e5ba36fe66b55af5aa8e4c4d34683 failed before the application build with Vercel “Resource provisioning failed,” with no build events. One bounded retry gave the same result. No production deployment, environment change, or successful visual preview is claimed from those attempts.
+
 ## Delivery and rollback
 
 Merge/deployment receipts and preview validation must be recorded separately. Roll back the release commit if the new entry path regresses checkout navigation or the educational routes fail. Pricing, provider links, existing purchase rights, and the previous product explorer remain available and unchanged beneath this presentation update.
