@@ -28,5 +28,5 @@ test("plan guidance and missing-access help agree with checkout", () => {
   assert.match(route, /New TradingView access to Pro is currently unavailable/);
   assert.doesNotMatch(route, /granted automatically|wait up to 24 hours|missing access after 24 hours/i);
   const missingHelp = route.split('case "faq_missing":')[1].split('case "scalper":')[0];
-  assert.ok(missingHelp.includes("/support#missing-indicator"));
+  assert.ok(missingHelp.includes('text: "🆘 Contact Support", url: `${SITE_URL}/support#missing-indicator`'));
 });

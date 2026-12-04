@@ -410,7 +410,7 @@ async function handleAction(chatId: number, action: string, messageThreadId?: nu
     case "faq_billing":
       return sendMessage(chatId, "<b><u>🧾 BILLING QUESTIONS</u></b>\n\nNever post payment details publicly. Refunds, disputes, cancellation problems, and payment verification require owner review.", [[{ text: "🧑‍💼 Ask the Owner", callback_data: "owner_help" }, { text: "⬅️ FAQ", callback_data: "faq" }]], messageThreadId);
     case "faq_missing":
-      return sendMessage(chatId, "<b><u>🔍 INDICATOR MISSING</u></b>\n\n1️⃣ Check that your TradingView username matches the one you entered at checkout.\n2️⃣ Refresh your chart and open Indicators → Invite-only Scripts.\n3️⃣ If the indicator is still missing, use darthalgo.com/support#missing-indicator to contact support now.", [[{ text: "🆘 Contact Support", callback_data: "support" }, { text: "⬅️ FAQ", callback_data: "faq" }]], messageThreadId);
+      return sendMessage(chatId, "<b><u>🔍 INDICATOR MISSING</u></b>\n\n1️⃣ Check that your TradingView username matches the one you entered at checkout.\n2️⃣ Refresh your chart and open Indicators → Invite-only Scripts.\n3️⃣ If the indicator is still missing, tap Contact Support below to get help now.", [[{ text: "🆘 Contact Support", url: `${SITE_URL}/support#missing-indicator` }, { text: "⬅️ FAQ", callback_data: "faq" }]], messageThreadId);
     case "scalper":
       return sendMessage(chatId, "<b><u>🎯 DARTH ALGO SCALPER</u></b>\n\n$18.99/month for active intraday setups.", [[{ text: "Buy Scalper", url: PLAN_LINKS.scalper }], [{ text: "⬅️ All Plans", callback_data: "plans" }]], messageThreadId);
     case "swing":
