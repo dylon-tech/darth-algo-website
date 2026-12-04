@@ -8,6 +8,14 @@ Inbox GET supports the old paid-only schema and reports missing storage as parti
 
 Local isolated policy, SQL migration, capture-to-Inbox and existing Inbox/finance/access/review checks pass with mocked Stripe and a PGlite advisory-lock stub. Typecheck, changed-file lint and production build pass locally with existing unrelated warnings. A reproduced concurrent checkout/cancellation race is corrected by per-subscription transaction locking and protected current-subscription reads; both race orders pass locally. Exact CI and production receipts remain separate release gates. No customer message, access grant, billing change, production mutation or observed live trial event is claimed by this entry.
 
+PR159 now incorporates main `44af1fe4fb11eb039e5666f781d7b6bc81c7621d`, which merged the independent read-only stage through PR163. Both stage1 regression suites remain in CI alongside both trial capture suites. The readiness endpoint, shared Inbox projection and stage1 tests are preserved unchanged. PR159 remains draft and held for authenticated production catalog/ownership review; this carry-forward does not release the collector or run a migration.
+
+## Setup review visibility and read-only readiness — December 4, 2026
+
+DA-SETUP-INBOX-READONLY-20261204-v1; Darth Algo Operations 1.2.0. Connects existing activation evidence to the founder Inbox with legacy-schema compatibility, stable setup-review items, honest expired-trial review and missing-source degradation. Shares client/API ID validation so setup/access deep links survive refresh. Adds an owner-authenticated catalog-only readiness endpoint using a read-only transaction; no initializer, customer values, credentials or provider calls are part of that path.
+
+This independent stage leaves the zero-total trial collector and its migration in draft PR159. It does not make trial capture live or change prices, billing, entitlements, messages, schedules, publishers or spending. See `docs/setup-inbox-readonly-20261204.md` for validation and rollback. Exact local, CI and deployment results must be recorded separately; a source implementation is not a live activation receipt.
+
 ## Owner integrations and generation — November 16, 2026
 
 Adds durable source-bound writing jobs before native rendering; exact reviewed factual copy, immutable source hashes, existing AI budget reservations, manual-edit/version protection and unknown-outcome holds are retained. Custom ideas outside reviewed evidence require source review. Source combinations are finite; this does not establish an unlimited research engine or a live five-day media buffer.

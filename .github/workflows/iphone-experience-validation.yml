@@ -47,6 +47,8 @@ jobs:
         run: |
           node tests/subscription-activation.test.cjs
           node tests/subscription-activation-inbox.test.cjs
+          node tests/founder-setup-review.test.cjs
+          node tests/subscription-activation-readiness.test.cjs
           node tests/founder-finance.test.cjs
           node tests/founder-access.test.cjs
           node tests/founder-content.test.cjs

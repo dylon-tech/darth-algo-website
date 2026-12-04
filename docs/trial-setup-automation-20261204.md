@@ -4,7 +4,9 @@ Work: DA-TRIAL-SETUP-20261204-v1. Darth Algo Operations 1.2.0.
 
 ## Observed gap and implementation
 
-Current main `87cef2324bfaeeb2b01cd19d993de7e45bb6579a` discards every zero-total subscription checkout before recording activation evidence. The current live Swing payment link has a two-day trial, and Stripe has returned completed zero-total trial sessions with `payment_status=paid`. Existing draft PR159 addresses this capture gap but was not merged. The founder Inbox also never reads the activation evidence table; its isolated owner endpoint is not an effective setup-review notification.
+The original main `87cef2324bfaeeb2b01cd19d993de7e45bb6579a` discarded every zero-total subscription checkout before recording activation evidence and did not project activation evidence into the founder Inbox. The live Swing payment link checked during this work has a two-day trial, and Stripe has returned completed zero-total trial sessions with `payment_status=paid`. Existing draft PR159 addresses this capture gap but remains unmerged.
+
+Main `44af1fe4fb11eb039e5666f781d7b6bc81c7621d` now includes PR163's independent read-only Inbox integration and owner-authenticated catalog readiness endpoint. PR159 incorporates that main commit without changing those shared read paths. Zero-total capture and its migration remain held in this PR until the production catalog/ownership gate is met; merging the read-only stage does not make trial capture live.
 
 This continuation reuses PR159, retains its exact plan/customer/live-subscription checks and zero-revenue semantics, and connects the existing webhook evidence to the existing owner Inbox. It does not add a scheduler or a sender. One checkout produces one stable setup-review item; replay does not create another item or reset its unread timestamp. Checkout and deletion handlers use the same per-subscription advisory transaction lock (namespace 730962); the checkout retrieves current subscription state inside that protected transaction so a concurrent cancellation is not lost before its first insert. Only unresolved setup statuses appear in the queue. Cancellation and separately recorded access verification remove the item from the active queue while its owner-only detail remains available.
 
@@ -20,7 +22,9 @@ The authoritative database is the deployed application's `DATABASE_URL` PostgreS
 
 ## Required read-only production readiness check
 
-Run these catalog checks through the existing authorized production read-only path, using the runtime database role. They return schema metadata, sizes and lock counts, not customer records or credentials.
+After verifying a READY production deployment containing PR163 and completing normal owner authentication, use `GET /api/owner/subscription-activation-readiness` for the fixed catalog read below. The endpoint runs in an explicit read-only transaction using the runtime database role, returns no customer rows, and reports `observed`, `not_initialized`, or `unavailable`; it never approves a migration. If the owner session is absent, retain the gate rather than using the schema-initializing subscription-activation endpoint as a diagnostic.
+
+The equivalent catalog checks are below. They return schema metadata, sizes and lock counts, not customer records or credentials.
 
 ```sql
 begin transaction read only;
@@ -95,13 +99,15 @@ Existing paid amounts, identities, cancellation states and access-verification t
 
 ## Rollback
 
-Revert the application change using the normal reviewed deployment path. **Retain the widened evidence schema and any trial rows.** Do not restore the old `amount_paid_cents > 0` constraint, delete trial records, overwrite verification/cancellation evidence, or replay historical events. The old reader ignores the additive columns and its paid-only capture continues to accept positive paid checkouts. New trial capture/Inbox projection stops with the application rollback, while the underlying recorded evidence is preserved.
+Revert this collector change using the normal reviewed deployment path while retaining the already merged PR163 read-only stage. **Retain the widened evidence schema and any trial rows.** Do not restore the old `amount_paid_cents > 0` constraint, delete trial records, overwrite verification/cancellation evidence, or replay historical events. The paid-only collector continues to accept positive paid checkouts. New trial capture stops with this rollback, while the recorded evidence, legacy-compatible Inbox projection and catalog readiness endpoint remain available.
 
 ## Validation and limitations
 
 The policy, migration and combined webhook-to-Inbox tests run offline with synthetic identities and mocked Stripe. PGlite executes the PostgreSQL schema, constraints, queries and transaction paths; its advisory lock is stubbed. These checks prove code behavior, not production role ownership, production lock contention, live webhook registration, an actual customer event, or an external access grant.
 
 Policy tests, both SQL integration suites, existing Inbox/summary/finance/access/review suites, TypeScript, changed-file ESLint, git diff checks and a full production build passed locally. The build reports pre-existing unrelated lint warnings. The subsequent cancellation-race correction passed both capture suites, TypeScript and changed-file lint; exact CI remains a release gate. Independent review reproduced the race before the correction and found the protected ordering addresses it.
+
+After incorporating main `44af1fe4fb11eb039e5666f781d7b6bc81c7621d`, the six policy cases, both trial integration suites, both stage1 regression suites and TypeScript passed again. An independent merge audit confirmed the readiness/Inbox implementation and stage1 tests are byte-identical to that main commit, while collector/policy behavior is unchanged from the reviewed PR159 head. Both stages' tests remain in CI. The only merge conflicts were the workflow test list and implementation ledger, and both sets of entries were retained.
 
 The focused acceptance covers both observed zero-total trial payment-status shapes; existing paid evidence and verification preservation; repeated migration; replay deduplication; terminal-state protection; legacy reads; unavailable storage; stable expiry review; shared owner deep links; owner authentication and same-origin mutations; and finance/access/render-review regressions. Exact command results and CI/deployment receipts belong in the final run record.
 
