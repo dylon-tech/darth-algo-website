@@ -1,5 +1,13 @@
 # Darth Algo implementation ledger
 
+## Trial checkout to setup review — December 4, 2026
+
+DA-TRIAL-SETUP-20261204-v1; Darth Algo Operations 1.2.0. Continues draft PR159's verified zero-total Swing trial capture and connects historical checkout evidence to the existing founder Inbox. One checkout has one stable setup-review item; duplicates do not reset unread time. Trials remain zero revenue, expired trial records require a fresh billing/access check, and canceled/verified items leave the active setup queue. Client/API ID validation is shared, including existing access-request deep links.
+
+Inbox GET supports the old paid-only schema and reports missing storage as partial coverage without schema writes, Stripe calls or sends. The existing schema migration now has transaction-local lock and statement timeouts. Preserve production role/constraint/size checks before release; inactive Supabase projects are not the application database. The exact readiness SQL, application-only rollback and genuine-event acceptance are in `docs/trial-setup-automation-20261204.md`.
+
+Local isolated policy, SQL migration, capture-to-Inbox and existing Inbox/finance/access/review checks pass with mocked Stripe and a PGlite advisory-lock stub. Typecheck, changed-file lint and production build pass locally with existing unrelated warnings. A reproduced concurrent checkout/cancellation race is corrected by per-subscription transaction locking and protected current-subscription reads; both race orders pass locally. Exact CI and production receipts remain separate release gates. No customer message, access grant, billing change, production mutation or observed live trial event is claimed by this entry.
+
 ## Owner integrations and generation — November 16, 2026
 
 Adds durable source-bound writing jobs before native rendering; exact reviewed factual copy, immutable source hashes, existing AI budget reservations, manual-edit/version protection and unknown-outcome holds are retained. Custom ideas outside reviewed evidence require source review. Source combinations are finite; this does not establish an unlimited research engine or a live five-day media buffer.
@@ -357,3 +365,12 @@ PR155 merged at `5aac085428bc421df3534b1764c2c7f78584bb32`; production deploymen
 Validation: Business, HQ World and iPhone workflows passed on PR head `3aaf43854b3d26c9aeee77bf53d3ea4ffaac176c`. WebKit tested 320, 390, 430, 768 and 1280 pixels with synthetic API fixtures. This is not physical-iPhone or authenticated-production acceptance. Production owner route returns 200; private finance/content/inbox/media endpoints reject anonymous requests; `/__qa` returns 404.
 
 Remaining live gate: secure owner device login, actual usage-ledger/preflight readback, hosted image/video generation and private preview/return-after-close tests. Do not activate or call a buffer complete from drafts or simulated jobs. Current source catalog, v15 editing fidelity, website Gmail, provider-confirmed access and social execution still require work or verification. Preserve both November publication records and never retry an unknown provider outcome blindly. Existing rendering and recurring AI spending limits remain unchanged.
+
+
+## Trial journey, setup guides and acquisition outcomes — November 30, 2026
+
+DA-GROWTH-20261130-WEB-v1; Darth Algo Operations 1.2.0. Founder authorized the growth plan. Homepage/Swing trial entry now appears before the recorded chart, with unchanged two-day trial/renewal terms and Stripe links. Three searchable guides teach genuine setup, Swing display interpretation and TradingView alerts. Support and purchase-success link to visual setup; username-help copy makes the brand username clearly an example.
+
+The owner Acquisition panel exposes existing tagged first-paid/trial-to-paid invoice results with unavailable/partial coverage and no invented matched conversion rate. Same-source page observations are combined in the source chart. The current privacy-preserving collector accepts only fixed new guide routes and campaign labels. No customer data, new outbound send, price, entitlement, credential, or scheduling change.
+
+TypeScript/build and targeted acquisition, campaign and analytics presentation regressions passed. Initial local browser QA was blocked by a missing binary and denied official browser download; deployment/visual readback is a separate gate. Scope, sources, source provenance, measured limits and rollback are in docs/growth-journey-20261130.md. This ledger entry is not a live-release or growth-outcome claim.

@@ -14,6 +14,10 @@ try{
  assert.deepEqual(policy.acquisitionLabels(null),{source:'unknown',campaign:'unknown',content:''});
  assert.deepEqual(policy.acquisitionLabels({source:'instagram',campaign:'private-customer-name',content:'email@example.com'}),{source:'instagram',campaign:'unregistered',content:'unregistered'});
  assert.equal(policy.validAcquisitionLabels({source:'x',campaign:'2026-10-18-morning',content:'caption'}),true);
+ const growth=campaign.captureCampaign('?utm_source=instagram&utm_campaign=chart-breakdown-2026&utm_content=context',null);
+ assert.deepEqual(policy.acquisitionLabels(growth),{source:'instagram',campaign:'chart-breakdown-2026',content:'context'},'New demonstration labels survive the bounded reporting allowlist');
+ const growthLink=campaign.attributeCheckout('https://buy.stripe.com/28EcN699l8oQ9aC5Ao6kg02',growth);
+ assert.deepEqual(campaign.parseCampaignReference(new URL(growthLink).searchParams.get('client_reference_id')),policy.acquisitionLabels(growth),'Checkout and page observations preserve the same campaign label');
  assert.equal(policy.validAcquisitionLabels({source:'customer@email.com',campaign:'default',content:''}),false);
  assert.equal(policy.validAcquisitionLabels({source:'x',campaign:'email@example.com',content:''}),false);
  const {PGlite}=await import(pathToFileURL(process.env.OS_TEST_PGLITE_MODULE).href);database=new PGlite(join(dir,'db'));

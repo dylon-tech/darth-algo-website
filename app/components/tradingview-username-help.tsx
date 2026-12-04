@@ -72,7 +72,7 @@ export default function TradingViewUsernameHelp({ className = "" }: TradingViewU
             </div>
             <figcaption className="flex items-center justify-between gap-4 border-t border-white/10 px-4 py-3">
               <span className="text-xs font-semibold text-zinc-400">Your username appears beside your profile picture.</span>
-              <span className="shrink-0 rounded-md border border-emerald-400/25 bg-emerald-400/[0.08] px-2.5 py-1 font-mono text-[9px] font-bold uppercase text-emerald-400">Copy this</span>
+              <span className="shrink-0 rounded-md border border-emerald-400/25 bg-emerald-400/[0.08] px-2.5 py-1 font-mono text-[9px] font-bold uppercase text-emerald-400">Example only</span>
             </figcaption>
           </figure>
 
@@ -86,7 +86,7 @@ export default function TradingViewUsernameHelp({ className = "" }: TradingViewU
           </ol>
 
           <div className="mt-6 rounded-md border border-amber-400/20 bg-amber-400/[0.06] px-4 py-3 text-xs leading-5 text-amber-100/80">
-            Double-check the spelling before payment. Your username is used to grant access, and your checkout email lets Darth Algo contact you if it needs to be corrected.
+            Use your own username, not the Darth_Algo example. Double-check the spelling before checkout. Your checkout email is collected separately and helps support find your order if a correction is needed.
           </div>
 
           <div className="mt-6 grid gap-3 sm:grid-cols-2">

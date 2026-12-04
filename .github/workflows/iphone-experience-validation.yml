@@ -46,6 +46,7 @@ jobs:
       - name: Founder money, calendar, inbox and media safety
         run: |
           node tests/subscription-activation.test.cjs
+          node tests/subscription-activation-inbox.test.cjs
           node tests/founder-finance.test.cjs
           node tests/founder-access.test.cjs
           node tests/founder-content.test.cjs

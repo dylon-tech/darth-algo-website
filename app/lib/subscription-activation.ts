@@ -10,6 +10,10 @@ const idOf = (value: unknown): string =>
 export function ensureSubscriptionActivationSchema() {
   schemaReady ??= (async () => {
     await db().begin(async (sql) => {
+      // A cold webhook must fail for Stripe's normal retry rather than wait
+      // indefinitely behind a busy production table. Both limits are local.
+      await sql`set local lock_timeout = '2s'`;
+      await sql`set local statement_timeout = '10s'`;
       await sql`select pg_advisory_xact_lock(730961)`;
       await sql`
         create table if not exists os_subscription_activation (
@@ -65,12 +69,17 @@ export async function captureSubscriptionActivation(event: Stripe.Event) {
     const subscription = event.data.object as Stripe.Subscription;
     if (!subscription.livemode) return;
     await ensureSubscriptionActivationSchema();
-    await db()`
-      update os_subscription_activation
-      set status = 'canceled', last_checked_at = now()
-      where subscription_id = ${subscription.id}
-        and status <> 'canceled'
-    `;
+    await db().begin(async (sql) => {
+      await sql`set local lock_timeout = '2s'`;
+      await sql`set local statement_timeout = '10s'`;
+      await sql`select pg_advisory_xact_lock(730962, hashtext(${subscription.id}))`;
+      await sql`
+        update os_subscription_activation
+        set status = 'canceled', last_checked_at = now()
+        where subscription_id = ${subscription.id}
+          and status <> 'canceled'
+      `;
+    });
     return;
   }
 
@@ -89,32 +98,40 @@ export async function captureSubscriptionActivation(event: Stripe.Event) {
   if (!product) return;
 
   const username = checkoutTradingViewUsername(session.custom_fields);
-  const liveSubscription = await stripe().subscriptions.retrieve(
-    subId, {}, { timeout: 7000, maxNetworkRetries: 1 },
-  );
-  if (!liveSubscription.livemode) throw Error("Subscription activation: not a live subscription");
-  if (!idOf(session.customer) || idOf(session.customer) !== idOf(liveSubscription.customer)) {
-    throw Error("Subscription activation: customer mismatch");
-  }
-  const evidence = checkoutActivationEvidence(session, product.name, liveSubscription);
-  if (!evidence) return;
-  const status = liveSubscription.status === "canceled"
-    ? "canceled"
-    : !["active","trialing"].includes(liveSubscription.status)
-      ? "subscription_review"
-      : username ? "access_unverified" : "username_review";
   await ensureSubscriptionActivationSchema();
-  await db()`
-    insert into os_subscription_activation (
-      checkout_session_id, subscription_id, customer_id, stripe_event_id,
-      product_id, price_id, plan_name, tradingview_username,
-      amount_paid_cents, currency, status, evidence_kind, trial_ends_at
-    ) values (
-      ${session.id}, ${subId}, ${idOf(session.customer) || null}, ${event.id},
-      ${product.productId}, ${product.priceId}, ${product.name}, ${username},
-      ${evidence.amountPaidCents}, ${session.currency || "usd"}, ${status}, ${evidence.kind}, ${evidence.trialEndsAt}
-    ) on conflict (checkout_session_id) do nothing
-  `;
+  await db().begin(async (sql) => {
+    await sql`set local lock_timeout = '2s'`;
+    await sql`set local statement_timeout = '10s'`;
+    await sql`select pg_advisory_xact_lock(730962, hashtext(${subId}))`;
+    // Retrieve inside the same per-subscription lock used by deletion. If the
+    // delete won the lock first, read its current canceled state; if checkout
+    // won first, deletion updates the inserted row before it can be lost.
+    const liveSubscription = await stripe().subscriptions.retrieve(
+      subId, {}, { timeout: 7000, maxNetworkRetries: 1 },
+    );
+    if (!liveSubscription.livemode) throw Error("Subscription activation: not a live subscription");
+    if (!idOf(session.customer) || idOf(session.customer) !== idOf(liveSubscription.customer)) {
+      throw Error("Subscription activation: customer mismatch");
+    }
+    const evidence = checkoutActivationEvidence(session, product.name, liveSubscription);
+    if (!evidence) return;
+    const status = liveSubscription.status === "canceled"
+      ? "canceled"
+      : !["active","trialing"].includes(liveSubscription.status)
+        ? "subscription_review"
+        : username ? "access_unverified" : "username_review";
+    await sql`
+      insert into os_subscription_activation (
+        checkout_session_id, subscription_id, customer_id, stripe_event_id,
+        product_id, price_id, plan_name, tradingview_username,
+        amount_paid_cents, currency, status, evidence_kind, trial_ends_at
+      ) values (
+        ${session.id}, ${subId}, ${idOf(session.customer) || null}, ${event.id},
+        ${product.productId}, ${product.priceId}, ${product.name}, ${username},
+        ${evidence.amountPaidCents}, ${session.currency || "usd"}, ${status}, ${evidence.kind}, ${evidence.trialEndsAt}
+      ) on conflict (checkout_session_id) do nothing
+    `;
+  });
 }
 
 export async function subscriptionActivationSnapshot() {

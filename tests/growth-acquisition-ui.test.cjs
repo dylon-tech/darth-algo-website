@@ -1,0 +1,33 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),Module=require('node:module'),ts=require('typescript'),React=require('react'),{renderToStaticMarkup}=require('react-dom/server');
+const cache=new Map();
+function load(file){file=path.resolve(file);if(cache.has(file))return cache.get(file);const m=new Module(file,module);m.filename=file;m.paths=module.paths;cache.set(file,m.exports);m.require=id=>{if(id.endsWith('.module.css'))return {__esModule:true,default:new Proxy({},{get:(_,key)=>String(key)})};if(id.startsWith('.'))return load(path.resolve(path.dirname(file),id)+'.tsx');return require(id);};m._compile(ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,esModuleInterop:true}}).outputText,file);cache.set(file,m.exports);return m.exports;}
+const Panel=load('app/owner/founder-acquisition.tsx').default;
+const render=data=>renderToStaticMarkup(React.createElement(Panel,{data}));
+let html=render(null);
+assert(html.includes('Traffic evidence unavailable'));
+assert(html.includes('First-payment evidence unavailable'));
+assert(!html.includes('<strong>0</strong>'),'Missing evidence is never represented as zero');
+const data={checkedAt:'2026-11-30T12:00:00Z',visits:{status:'available',data:{groups:[{path:'/',source:'instagram',campaign:'chart-breakdown-2026',content:'context',page_tab_visits:12,checkout_clicks:2},{path:'/products/swing',source:'instagram',campaign:'chart-breakdown-2026',content:'context',page_tab_visits:8,checkout_clicks:3}],trackingStartedAt:'2026-11-01T12:00:00Z',definitions:'Test definition',limitations:'Test limitation',groupsTruncated:true,capacityReachedDays:['2026-11-29']}},conversions:{status:'available',data:{groups:[{source:'instagram',campaign:'chart-breakdown-2026',currency:'usd',paidCheckouts:2,trialStarts:4,initialAmountTotal:2900}],untaggedSessions:7,attribution:'Client tags, not proof of causation',limitations:'Checkout totals include tax',subscriptionPayments:{status:'available',groups:[{source:'instagram',campaign:'chart-breakdown-2026',content:'context',currency:'usd',firstPaidSubscriptions:3,trialToPaidSubscriptions:1,firstPaidInvoiceAmount:4497}],taggedSubscriptions:6,ambiguousSubscriptions:1,renewalInvoicesExcluded:2,limitations:'Invoice totals include tax; not net revenue'}}}};
+html=render(data);
+assert(html.includes('<strong>20</strong>'));
+assert.equal((html.match(/<span>instagram<\/span>/g)||[]).length,1,'Source chart combines pages for the same source');
+assert(html.includes('1 followed a trial'));
+assert(html.includes('do not add them together'));
+assert(html.includes('not a matched conversion rate'));
+assert(html.includes('displayed totals are partial'));
+assert(html.includes('collection limit was reached'));
+assert(html.includes('Untagged checkout sessions: 7'));
+assert(html.includes('$44.97'));
+const unavailable=structuredClone(data);unavailable.visits.status='unavailable';unavailable.conversions.data.subscriptionPayments.status='unavailable';unavailable.conversions.data.subscriptionPayments.limitation='Invoice history incomplete';
+html=render(unavailable);
+assert(!html.includes('<strong>20</strong>'),'Stale unavailable visit data is not shown');
+assert(!html.includes('$44.97'),'Unavailable invoice groups are not displayed');
+assert(html.includes('Invoice history incomplete'));
+assert(html.includes('<strong>4</strong>'),'Available trials survive a failed invoice read');
+const empty=structuredClone(data);empty.visits.data.groups=[];empty.conversions.data.groups=[];empty.conversions.data.subscriptionPayments.groups=[];
+html=render(empty);
+assert(html.includes('No page observations in this window'));
+assert(html.includes('No first recurring payments in this sample'));
+assert(html.includes('<strong>0</strong>'),'Verified empty sample may show zero');
+console.log('PASS growth acquisition UI: unknown versus observed zero, source aggregation, partial coverage, separate trial/payment outcomes, no invalid rate or double counting, invoice failure isolation.');
+

@@ -5,6 +5,14 @@ export type FounderInboxSummary = {
   basis: 'source_fields' | 'message_excerpt';
 };
 
+/** Shared by owner deep links and the authenticated API; no server imports. */
+export function validInboxId(id: unknown): id is string {
+  const uuid = '[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}';
+  return typeof id === 'string' && (new RegExp(`^(support|loop|message|approval|access):${uuid}$`).test(id)
+    || new RegExp(`^review:${uuid}:[1-9][0-9]{0,9}$`).test(id)
+    || /^activation:cs_[A-Za-z0-9_]{1,200}$/.test(id));
+}
+
 const actionLabel = /^(?:your (?:next )?action|next action|action needed|next step|next|action|needs you)\s*:\s*/i;
 const resultLabel = /^(?:result|outcome|summary|status|what happened)\s*:\s*/i;
 const technicalLine = /^(?:version|hash|sha(?:256)?|source|checked at|read at|run(?: id)?|job(?: id)?|provider receipt|https?:\/\/|[a-z_]+_id)\s*[:=]/i;
@@ -81,6 +89,12 @@ export function inboxRecordStatus(item: {category: string; sourceStatus: string}
   if (status === 'awaiting_review') return 'Needs review';
   if (status === 'pending_provider_confirmation') return 'Provider confirmation pending';
   if (status === 'request_canceled') return 'Request withdrawn';
+  if (status === 'access_unverified') return 'Access unverified';
+  if (status === 'username_review') return 'Username needs review';
+  if (status === 'subscription_review') return 'Billing needs review';
+  if (status === 'trial_ended_review') return 'Trial ended · recheck billing';
+  if (status === 'access_verified') return 'Access verification recorded';
+  if (status === 'canceled') return 'Cancellation recorded';
   if (status === 'pending') return item.category === 'alert' ? 'Needs attention' : 'Pending';
   if (status === 'open') return 'Needs attention';
   if (status === 'blocked') return 'Blocked';
