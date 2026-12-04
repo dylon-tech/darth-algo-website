@@ -74,6 +74,15 @@ export default function LinksPage() {
           </nav>
         </section>
 
+        <section aria-labelledby="walkthrough-entry-title" className="hub-depth-card relative mt-4 rounded-[1.75rem] border border-white/15 bg-[#111116] p-5 sm:p-6">
+          <p className="text-xs font-bold tracking-wide text-red-300">Free walkthrough · No signup needed</p>
+          <h2 id="walkthrough-entry-title" className="font-display mt-2 text-2xl font-black leading-tight">Read a real Swing chart.</h2>
+          <p className="mt-3 text-sm leading-6 text-zinc-300">Explore context, the stop and two targets on a recorded Darth Algo example.</p>
+          <Link href="/start" className="mt-4 flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-red-600 px-4 text-sm font-bold text-white transition hover:bg-red-500">
+            Start the free walkthrough <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+          </Link>
+        </section>
+
         <section id="indicators" aria-label="Darth Algo Pro: Scalper and Swing together" className="hub-depth-card relative mt-4 overflow-hidden rounded-[1.75rem] border border-red-400/30 bg-[#111116] shadow-[0_24px_80px_rgba(0,0,0,.25)]">
           <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_82%_8%,rgba(239,68,68,.15),transparent_45%)]" />
           <div className="relative border-b border-white/10 bg-black/25 px-5 py-3">
@@ -101,7 +110,7 @@ export default function LinksPage() {
               <CreditCard className="h-4 w-4" /> Get Pro — $29/month <ArrowUpRight className="h-4 w-4" />
             </a>
             <p className="mt-3 text-center text-xs leading-5 text-zinc-300">Billed monthly. Cancel anytime. Applicable tax may be added at checkout.</p>
-            <p className="mt-2 text-center text-xs leading-5 text-zinc-400">Automatic TradingView access after checkout. Enter your exact TradingView username.</p>
+            <p className="mt-2 text-center text-xs leading-5 text-zinc-400">Access is processed using your exact TradingView username.</p>
             <Link href="/start" className="mt-3 flex min-h-11 items-center justify-center text-sm font-semibold text-white underline underline-offset-4">Try the free chart walkthrough first</Link>
             <p className="mt-2 text-center text-xs leading-5 text-zinc-400">Already subscribed? <Link href="/support" className="text-zinc-200 underline underline-offset-4">Ask about switching plans</Link> before starting another subscription.</p>
           </div>
