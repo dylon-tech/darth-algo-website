@@ -1,6 +1,7 @@
 import {readFounderReviewNotices,completedFounderReviewIds} from './founder-review-notices';
 import {db} from '../affiliate-db';
-import {summarizeAgentMessage,summarizeBusinessAlert,type FounderInboxSummary} from './founder-inbox-summary';
+import {summarizeAgentMessage,summarizeBusinessAlert,validInboxId,type FounderInboxSummary} from './founder-inbox-summary';
+export {validInboxId} from './founder-inbox-summary';
 
 type Row = Record<string, unknown>;
 export type FounderInboxCategory = 'customer' | 'alert' | 'agent';
@@ -26,7 +27,6 @@ const date = (value: unknown): string | null => {
   return candidate && Number.isFinite(candidate.getTime()) ? candidate.toISOString() : null;
 };
 const uuid = '[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}';
-export function validInboxId(id: unknown): id is string {return typeof id === 'string' && (new RegExp(`^(support|loop|message|approval|access):${uuid}$`).test(id)||new RegExp(`^review:${uuid}:[1-9][0-9]{0,9}$`).test(id));}
 export const emptyInboxState = (): FounderInboxState => ({version: 0, readAt: null, snoozedUntil: null, resolvedAt: null, draft: '', updatedAt: null});
 export function inboxState(record?: Row): FounderInboxState {
   if (!record) return emptyInboxState();
@@ -68,6 +68,27 @@ export function mapInboxSource(source: string, value: Row): FounderInboxItem {
     item.sender = text(value.provider, 100) || 'Customer'; item.customerId = text(value.customer_key, 200) || null;
     item.sourceHref = gmailHref(value.provider, value.provider_thread_id); item.sourceStatus = text(value.status, 100);
     item.severity = value.requires_founder === true ? 'warning' : 'info'; item.contentCoverage = 'summary_only';
+  } else if (source === 'activations') {
+    item=base(`activation:${value.checkout_session_id}`,'alert','Subscription checkout evidence',value.last_checked_at||value.created_at);
+    item.kind='setup_review';item.customerId=text(value.customer_id,200)||null;item.sender='Customer setup';
+    item.sourceHref='/owner?tab=customers';item.sourceStatus=text(value.status,100);item.severity='warning';
+    const plan=text(value.plan_name,40)||'Indicator',trial=value.evidence_kind==='trial_checkout';
+    const trialEnd=date(value.trial_ends_at),ended=trial&&trialEnd&&Date.parse(trialEnd)<=Date.now();
+    const terminal=['canceled','access_verified'].includes(item.sourceStatus);
+    if(ended&&!terminal){
+      item.sourceStatus='trial_ended_review';
+      // Trial expiry is one stable source transition, not a new alert on every
+      // refresh. A previously hidden setup item can return for billing review.
+      if(Date.parse(trialEnd)>(Date.parse(item.at||'')||0))item.at=trialEnd;
+    }
+    const result=item.sourceStatus==='canceled'?'Subscription cancellation recorded.':item.sourceStatus==='access_verified'?'Access verification recorded.':ended?`The recorded ${plan} trial has ended; current billing and access need review.`:trial?`${plan} trial checkout recorded. Access is unverified.`:`${plan} paid checkout recorded. Access is unverified.`;
+    const nextStep=item.sourceStatus==='username_review'?'Check the checkout username and current billing before reviewing TradingView access.':'Open the customer and verify current billing and TradingView access before taking action.';
+    item.title=`${plan} ${trial?'trial':'checkout'} setup review`;
+    item.body=[result,`Recorded username: ${text(value.tradingview_username,64)||'Needs review'}`,
+      trial?'This was a zero-total trial checkout, not a paid sale.':'This is historical checkout evidence, not a current entitlement or revenue total.',
+      trialEnd?`Recorded trial end: ${new Intl.DateTimeFormat('en-US',{dateStyle:'medium',timeStyle:'short',timeZone:'America/New_York'}).format(new Date(trialEnd))} Eastern`:'',
+      `Saved status: ${text(value.status,100)}`,nextStep,'This alert does not grant access or send a customer message.'].filter(Boolean).join('\n');
+    item.summary=summarizeBusinessAlert({result,nextStep});
   } else if (source === 'access') {
     item=base(`access:${value.id}`,'alert','Customer access request ledger',value.updated_at);
     item.kind='access_request';item.customerId=text(value.customer_id,200);item.sender=text(value.customer_label,200)||'Customer';
@@ -150,6 +171,13 @@ export async function founderInbox() {
     readSource('support', () => sql`select id,provider,provider_thread_id,customer_key,category,status,subject,last_message_at,summary,requires_founder from os_support_conversations order by last_message_at desc,id limit 80`),
     readSource('loops', () => sql`select id,category,title,why,service,founder_action,resume_action,severity,status,source_type,source_id,first_seen_at,last_seen_at,details from os_open_loops where status='open' order by last_seen_at desc,id limit 80`),
     readSource('reviews', () => readFounderReviewNotices(sql)),
+    // to_jsonb reads both the existing paid-only schema and the trial migration.
+    // A missing/unreadable table is degraded coverage, never a healthy empty queue.
+    readSource('activations', () => sql`select checkout_session_id,customer_id,plan_name,tradingview_username,status,created_at,last_checked_at,
+      coalesce(to_jsonb(activation)->>'evidence_kind','paid_checkout') as evidence_kind,
+      to_jsonb(activation)->>'trial_ends_at' as trial_ends_at
+      from os_subscription_activation activation where status in ('access_unverified','username_review','subscription_review')
+      order by coalesce(last_checked_at,created_at) desc,checkout_session_id limit 80`),
     readSource('access', async () => {const [table]=await sql`select to_regclass('public.os_founder_access_requests') is not null as present`;return table?.present?sql`select id,customer_id,customer_label,action,target_plan,recorded_username,requested_username,requested_expiry_day,reason,state,updated_at from os_founder_access_requests order by updated_at desc,id limit 80`:[];}),
     readSource('agents', () => sql`select id,department,body,run_id,created_at from os_messages where role='agent' order by created_at desc,id limit 80`),
     readSource('approvals', () => sql`select id,payload,status,created_at from os_approvals where status='pending' and expires_at>now() order by created_at desc,id limit 80`),
@@ -193,8 +221,12 @@ async function sourceItem(id: string): Promise<FounderInboxItem | null> {
   else if (kind === 'loop') values = await sql`select * from os_open_loops where id=${key}`;
   else if (kind === 'approval') values = await sql`select id,payload,status,created_at from os_approvals where id=${key}`;
   else if (kind === 'access') values = await sql`select * from os_founder_access_requests where id=${key}`;
+  else if (kind === 'activation') values = await sql`select checkout_session_id,customer_id,plan_name,tradingview_username,status,created_at,last_checked_at,
+    coalesce(to_jsonb(activation)->>'evidence_kind','paid_checkout') as evidence_kind,
+    to_jsonb(activation)->>'trial_ends_at' as trial_ends_at
+    from os_subscription_activation activation where checkout_session_id=${key}`;
   else values = await sql`select * from os_messages where id=${key} and role='agent'`;
-  return values[0] ? mapInboxSource(kind === 'loop' ? 'loops' : kind === 'approval' ? 'approvals' : kind, values[0]) : null;
+  return values[0] ? mapInboxSource(kind === 'activation' ? 'activations' : kind === 'loop' ? 'loops' : kind === 'approval' ? 'approvals' : kind, values[0]) : null;
 }
 export async function founderInboxDetail(id: string) {
   if (!validInboxId(id)) throw new Error('INVALID_INBOX_ID');
