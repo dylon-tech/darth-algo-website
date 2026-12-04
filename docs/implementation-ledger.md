@@ -1,5 +1,11 @@
 # Darth Algo implementation ledger
 
+## Walkthrough entry and trial path — December 4, 2026
+
+DA-WALKTHROUGH-ENTRY-20261204-v1; Darth Algo Operations 1.2.0. Adds a compact free recorded-Swing walkthrough card before the link hub's existing product cards and moves the existing Swing trial/setup section directly after the interactive walkthrough. Retains products, checkout destinations, prices, terms, support/setup links, disclosures and attribution. Corrects the link hub's access wording to “Access is processed using your exact TradingView username.”
+
+See `docs/walkthrough-entry-20261204.md` for bounded validation, release and rollback. Prepared implementation, passing checks, production deployment and customer outcomes remain separate evidence; this entry claims no measured acquisition lift.
+
 ## Setup review visibility and read-only readiness — December 4, 2026
 
 DA-SETUP-INBOX-READONLY-20261204-v1; Darth Algo Operations 1.2.0. Connects existing activation evidence to the founder Inbox with legacy-schema compatibility, stable setup-review items, honest expired-trial review and missing-source degradation. Shares client/API ID validation so setup/access deep links survive refresh. Adds an owner-authenticated catalog-only readiness endpoint using a read-only transaction; no initializer, customer values, credentials or provider calls are part of that path.
