@@ -38,6 +38,7 @@ jobs:
       - run: node tests/five-workflows.test.cjs
         env:
           OS_TEST_PGLITE_MODULE: "@electric-sql/pglite"
+      - run: node --test tests/telegram-plan-entry.test.mjs
       - run: node tests/campaign-attribution.test.mjs
       - run: node tests/acquisition-measurement.test.mjs
         env:

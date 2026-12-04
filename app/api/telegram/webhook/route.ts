@@ -72,11 +72,13 @@ type SupportCase = {
 
 const pendingBriefing: SupportCase[] = [];
 
-const CHECKOUT = {
+const PRO_ACCESS_NOTICE = "New TradingView access to Pro is currently unavailable. Please wait before buying Pro or Lifetime for indicator access.";
+
+const PLAN_LINKS = {
   scalper: "https://buy.stripe.com/14AfZi4T5fRidqS2oc6kg03",
   swing: "https://buy.stripe.com/28EcN699l8oQ9aC5Ao6kg02",
-  pro: "https://buy.stripe.com/4gM8wQfxJ6gI1IabYM6kg05",
-  lifetime: "https://buy.stripe.com/6oUcN62KX0WoeuW1k86kg04",
+  pro: `${SITE_URL}/products/pro`,
+  lifetime: `${SITE_URL}/#lifetime-plan`,
 } as const;
 
 const mainKeyboard: InlineKeyboardButton[][] = [
@@ -101,10 +103,10 @@ const faqKeyboard: InlineKeyboardButton[][] = [
 ];
 
 const plansKeyboard: InlineKeyboardButton[][] = [
-  [{ text: "🎯 Buy Scalper — $18.99/mo", url: CHECKOUT.scalper }],
-  [{ text: "📈 Start Swing Trial — 2 Days Free", url: CHECKOUT.swing }],
-  [{ text: "🔥 Buy Pro — $29/mo", url: CHECKOUT.pro }],
-  [{ text: "👑 Buy Lifetime — $134.99", url: CHECKOUT.lifetime }],
+  [{ text: "🎯 Buy Scalper — $18.99/mo", url: PLAN_LINKS.scalper }],
+  [{ text: "📈 Start Swing Trial — 2 Days Free", url: PLAN_LINKS.swing }],
+  [{ text: "🔥 Review Pro access — $29/mo", url: PLAN_LINKS.pro }],
+  [{ text: "👑 Review Lifetime access — $134.99", url: PLAN_LINKS.lifetime }],
   [{ text: "🔍 Compare All Plans", url: PRICING_URL }],
   [{ text: "⬅️ Main Menu", callback_data: "menu" }],
 ];
@@ -222,12 +224,13 @@ Your job is to answer clearly and briefly, help people choose or access Darth Al
 
 Verified business facts:
 - Official site and plan comparison: ${PRICING_URL}
-- Scalper: $18.99/month. Checkout: ${CHECKOUT.scalper}
-- Swing: 2-day free trial, then $14.99/month. Checkout: ${CHECKOUT.swing}
-- Pro: Scalper + Swing, $29/month. Checkout: ${CHECKOUT.pro}
-- Lifetime: complete suite, future updates, source code, and commercial-use rights, $134.99 one time. Checkout: ${CHECKOUT.lifetime}
+- Scalper: $18.99/month. Checkout: ${PLAN_LINKS.scalper}
+- Swing: 2-day free trial, then $14.99/month. Checkout: ${PLAN_LINKS.swing}
+- Pro: Scalper + Swing, $29/month. Plan and current access availability: ${PLAN_LINKS.pro}
+- Lifetime: complete suite, future updates, source code, and commercial-use rights, $134.99 one time. Plan and current access availability: ${PLAN_LINKS.lifetime}
 - Customers must enter their exact TradingView username at checkout.
-- Indicator access is granted automatically immediately after purchase using the exact TradingView username entered at checkout. This is the product process, not proof of any individual grant; never claim a specific customer has access without evidence.
+- ${PRO_ACCESS_NOTICE} For these two plans, use only the plan URLs above so buyers see the current availability.
+- Access is processed using the TradingView username entered at checkout. For missing access, use ${SITE_URL}/support#missing-indicator.
 - In TradingView, use Indicators > Invite-only Scripts, then add the purchased Darth Algo indicator.
 - Affiliate application: ${AFFILIATE_URL}
 - Community: ${COMMUNITY_URL}
@@ -236,7 +239,7 @@ Operating rules:
 - Never claim guaranteed profits, provide personalized financial advice, tell someone what to trade, or imply results are guaranteed.
 - Never ask for passwords, login codes, full payment-card details, Telegram codes, API keys, or seed phrases.
 - Never claim a payment was received or access was activated unless the owner confirms it.
-- Mark needs_owner for refunds, charge disputes, missing access after 24 hours, payment verification, account-specific access changes, partnership/legal/media requests, threats, harassment, or anything you cannot verify confidently.
+- Mark needs_owner for refunds, charge disputes, access still missing after checking the username and invite-only scripts, payment verification, account-specific access changes, partnership/legal/media requests, threats, harassment, or anything you cannot verify confidently.
 - For technical help, give at most five concrete steps and ask one focused follow-up if important information is missing.
 - Do not invent features, plan terms, discounts, policies, or timelines.
 - Speak as the Darth Algo team using a warm, confident, concise tone. Make clear you are the D.A. Assistant when relevant.
@@ -360,15 +363,15 @@ const copy = {
   menu:
     "<b><u>⚡ DARTH ALGO CONTROL CENTER ⚡</u></b>\n\n<b>Fast answers. Direct access. Zero confusion.</b>\n\nChoose what you need below and D.A. Assistant will take you there.\n\n<i>Educational purposes only—not financial advice. Trading involves risk.</i>",
   plans:
-    "<b><u>⚡ CHOOSE YOUR DARTH ALGO PLAN ⚡</u></b>\n\n🎯 <b>SCALPER — $18.99/MONTH</b>\nFast signals for active intraday sessions.\n\n📈 <b>SWING — 2 DAYS FREE</b>\nThen $14.99/month. Cancel anytime.\n\n🔥 <b>PRO — $29/MONTH</b>\nScalper + Swing in one complete workflow.\n\n👑 <b>LIFETIME — $134.99 ONE TIME</b>\nComplete suite, future updates, source code, and commercial-use rights.\n\n<b>Next step:</b> Enter your exact TradingView username at checkout. Access is granted automatically immediately after purchase.",
+    "<b><u>⚡ CHOOSE YOUR DARTH ALGO PLAN ⚡</u></b>\n\n🎯 <b>SCALPER — $18.99/MONTH</b>\nFast signals for active intraday sessions.\n\n📈 <b>SWING — 2 DAYS FREE</b>\nThen $14.99/month. Cancel anytime.\n\n🔥 <b>PRO — $29/MONTH</b>\nScalper + Swing in one complete workflow.\n\n👑 <b>LIFETIME — $134.99 ONE TIME</b>\nComplete suite, future updates, source code, and commercial-use rights.\n\n<b>Next step:</b> Enter your exact TradingView username at checkout.\n\n" + PRO_ACCESS_NOTICE,
   setup:
-    "<b><u>🛠 INDICATOR SETUP</u></b>\n\n1️⃣ Choose a plan and enter your exact TradingView username at checkout.\n2️⃣ Your invite-only access is granted automatically after checkout.\n3️⃣ Open TradingView.\n4️⃣ Select <b>Indicators → Invite-only Scripts</b>.\n5️⃣ Add your Darth Algo indicator to the chart.\n\nIf it does not appear, refresh TradingView and verify your username spelling. Never share passwords, login codes, or payment information.",
+    "<b><u>🛠 INDICATOR SETUP</u></b>\n\n1️⃣ Choose a plan and enter your exact TradingView username at checkout.\n2️⃣ Sign in to TradingView with the same username you entered at checkout.\n3️⃣ Open TradingView.\n4️⃣ Select <b>Indicators → Invite-only Scripts</b>.\n5️⃣ Add your Darth Algo indicator to the chart.\n\nIf it does not appear after refreshing and checking your username, visit darthalgo.com/support#missing-indicator. Never share passwords, login codes, or payment information.",
   support:
     "<b><u>🆘 CUSTOMER SUPPORT</u></b>\n\nSend a short description containing:\n• Your indicator or plan\n• Mobile or desktop\n• What you expected\n• What happened instead\n• A screenshot with private information hidden\n\nNever post passwords, payment details, Telegram codes, full order numbers, or private account information.",
   planFinder:
-    "<b><u>🧭 FIND YOUR BEST DARTH ALGO PLAN</u></b>\n\nChoose the option that best matches how you trade. D.A. Assistant will recommend the simplest fit and give you a direct checkout button.",
+    "<b><u>🧭 FIND YOUR BEST DARTH ALGO PLAN</u></b>\n\nChoose the option that best matches how you trade. D.A. Assistant will recommend the simplest fit and show you the next step.",
   quickstart:
-    "<b><u>🚀 YOUR 5-MINUTE QUICK START</u></b>\n\n1️⃣ Choose your plan.\n2️⃣ Enter your exact TradingView username at checkout.\n3️⃣ Your invite-only access is granted automatically after checkout.\n4️⃣ Open TradingView → Indicators → Invite-only Scripts.\n5️⃣ Add Darth Algo and review the setup guide before trading.\n\n<b>Important:</b> Start with a simulator or small risk while learning the signals. Educational purposes only—not financial advice.",
+    "<b><u>🚀 YOUR 5-MINUTE QUICK START</u></b>\n\n1️⃣ Choose your plan.\n2️⃣ Enter your exact TradingView username at checkout.\n3️⃣ Sign in to TradingView with the same username you entered at checkout.\n4️⃣ Open TradingView → Indicators → Invite-only Scripts.\n5️⃣ Add Darth Algo and review the setup guide before trading.\n\n<b>Important:</b> Start with a simulator or small risk while learning the signals. Educational purposes only—not financial advice.",
   faq:
     "<b><u>❓ DARTH ALGO FAQ</u></b>\n\nTap a question below for a fast answer. If your issue is account-specific or still unresolved, D.A. Assistant can escalate it to the owner.",
   wins:
@@ -389,33 +392,33 @@ async function handleAction(chatId: number, action: string, messageThreadId?: nu
     case "plan_finder":
       return sendMessage(chatId, copy.planFinder, planFinderKeyboard, messageThreadId);
     case "recommend_scalper":
-      return sendMessage(chatId, "<b><u>🎯 YOUR BEST FIT: SCALPER</u></b>\n\nFor active intraday traders who want faster-market setups. <b>$18.99/month.</b>", [[{ text: "🎯 Buy Scalper", url: CHECKOUT.scalper }], [{ text: "🔄 Try Again", callback_data: "plan_finder" }]], messageThreadId);
+      return sendMessage(chatId, "<b><u>🎯 YOUR BEST FIT: SCALPER</u></b>\n\nFor active intraday traders who want faster-market setups. <b>$18.99/month.</b>", [[{ text: "🎯 Buy Scalper", url: PLAN_LINKS.scalper }], [{ text: "🔄 Try Again", callback_data: "plan_finder" }]], messageThreadId);
     case "recommend_swing":
-      return sendMessage(chatId, "<b><u>📈 YOUR BEST FIT: SWING</u></b>\n\nFor broader directional moves and less frequent setups. <b>2 days free, then $14.99/month.</b>", [[{ text: "📈 Start Swing Trial", url: CHECKOUT.swing }], [{ text: "🔄 Try Again", callback_data: "plan_finder" }]], messageThreadId);
+      return sendMessage(chatId, "<b><u>📈 YOUR BEST FIT: SWING</u></b>\n\nFor broader directional moves and less frequent setups. <b>2 days free, then $14.99/month.</b>", [[{ text: "📈 Start Swing Trial", url: PLAN_LINKS.swing }], [{ text: "🔄 Try Again", callback_data: "plan_finder" }]], messageThreadId);
     case "recommend_pro":
-      return sendMessage(chatId, "<b><u>🔥 YOUR BEST FIT: PRO</u></b>\n\nFor both Scalper and Swing in one workflow. <b>$29/month.</b>", [[{ text: "🔥 Buy Pro", url: CHECKOUT.pro }], [{ text: "🔄 Try Again", callback_data: "plan_finder" }]], messageThreadId);
+      return sendMessage(chatId, "<b><u>🔥 YOUR BEST FIT: PRO</u></b>\n\nFor both Scalper and Swing in one workflow. <b>$29/month.</b>\n\n" + PRO_ACCESS_NOTICE, [[{ text: "🔥 Review Pro access", url: PLAN_LINKS.pro }], [{ text: "🔄 Try Again", callback_data: "plan_finder" }]], messageThreadId);
     case "recommend_lifetime":
-      return sendMessage(chatId, "<b><u>👑 YOUR BEST FIT: LIFETIME</u></b>\n\nThe complete suite without a recurring subscription. <b>$134.99 one time.</b>", [[{ text: "👑 Buy Lifetime", url: CHECKOUT.lifetime }], [{ text: "🔄 Try Again", callback_data: "plan_finder" }]], messageThreadId);
+      return sendMessage(chatId, "<b><u>👑 YOUR BEST FIT: LIFETIME</u></b>\n\nThe complete suite without a recurring subscription. <b>$134.99 one time.</b>\n\n" + PRO_ACCESS_NOTICE, [[{ text: "👑 Review Lifetime access", url: PLAN_LINKS.lifetime }], [{ text: "🔄 Try Again", callback_data: "plan_finder" }]], messageThreadId);
     case "quickstart":
       return sendMessage(chatId, copy.quickstart, [[{ text: "🧭 Find My Plan", callback_data: "plan_finder" }], [{ text: "🛠 Setup Help", callback_data: "setup" }], [{ text: "⬅️ Main Menu", callback_data: "menu" }]], messageThreadId);
     case "faq":
       return sendMessage(chatId, copy.faq, faqKeyboard, messageThreadId);
     case "faq_access":
-      return sendMessage(chatId, "<b><u>🔓 WHEN WILL I GET ACCESS?</u></b>\n\nIndicator access is granted automatically immediately after purchase using your exact TradingView username. Open Indicators → Invite-only Scripts. If the tool is missing, refresh TradingView and check your username. Contact support if access is still missing; you do not need to wait 24 hours.", [[{ text: "🆘 Contact Support", callback_data: "support" }, { text: "⬅️ FAQ", callback_data: "faq" }]], messageThreadId);
+      return sendMessage(chatId, "<b><u>🔓 WHEN WILL I GET ACCESS?</u></b>\n\nAccess is processed using the exact TradingView username from checkout. Open Indicators → Invite-only Scripts. If the tool is still missing after refreshing and checking your username, contact support now.\n\n" + PRO_ACCESS_NOTICE, [[{ text: "🆘 Contact Support", callback_data: "support" }, { text: "⬅️ FAQ", callback_data: "faq" }]], messageThreadId);
     case "faq_devices":
       return sendMessage(chatId, "<b><u>📱 MOBILE AND DESKTOP</u></b>\n\nDarth Algo runs inside TradingView. Use the same TradingView account on supported mobile or desktop devices. Initial chart setup is usually easier on desktop.", [[{ text: "🛠 Setup Guide", callback_data: "setup" }, { text: "⬅️ FAQ", callback_data: "faq" }]], messageThreadId);
     case "faq_billing":
       return sendMessage(chatId, "<b><u>🧾 BILLING QUESTIONS</u></b>\n\nNever post payment details publicly. Refunds, disputes, cancellation problems, and payment verification require owner review.", [[{ text: "🧑‍💼 Ask the Owner", callback_data: "owner_help" }, { text: "⬅️ FAQ", callback_data: "faq" }]], messageThreadId);
     case "faq_missing":
-      return sendMessage(chatId, "<b><u>🔍 INDICATOR MISSING</u></b>\n\n1️⃣ Verify your TradingView username.\n2️⃣ Wait up to 24 hours.\n3️⃣ Refresh TradingView.\n4️⃣ Open Indicators → Invite-only Scripts.\n5️⃣ Contact support if it is still missing.", [[{ text: "🆘 Contact Support", callback_data: "support" }, { text: "⬅️ FAQ", callback_data: "faq" }]], messageThreadId);
+      return sendMessage(chatId, "<b><u>🔍 INDICATOR MISSING</u></b>\n\n1️⃣ Check that your TradingView username matches the one you entered at checkout.\n2️⃣ Refresh your chart and open Indicators → Invite-only Scripts.\n3️⃣ If the indicator is still missing, use darthalgo.com/support#missing-indicator to contact support now.", [[{ text: "🆘 Contact Support", callback_data: "support" }, { text: "⬅️ FAQ", callback_data: "faq" }]], messageThreadId);
     case "scalper":
-      return sendMessage(chatId, "<b><u>🎯 DARTH ALGO SCALPER</u></b>\n\n$18.99/month for active intraday setups.", [[{ text: "Buy Scalper", url: CHECKOUT.scalper }], [{ text: "⬅️ All Plans", callback_data: "plans" }]], messageThreadId);
+      return sendMessage(chatId, "<b><u>🎯 DARTH ALGO SCALPER</u></b>\n\n$18.99/month for active intraday setups.", [[{ text: "Buy Scalper", url: PLAN_LINKS.scalper }], [{ text: "⬅️ All Plans", callback_data: "plans" }]], messageThreadId);
     case "swing":
-      return sendMessage(chatId, "<b><u>📈 DARTH ALGO SWING</u></b>\n\nTry it free for 2 days, then $14.99/month. Cancel anytime.", [[{ text: "Start Free Trial", url: CHECKOUT.swing }], [{ text: "⬅️ All Plans", callback_data: "plans" }]], messageThreadId);
+      return sendMessage(chatId, "<b><u>📈 DARTH ALGO SWING</u></b>\n\nTry it free for 2 days, then $14.99/month. Cancel anytime.", [[{ text: "Start Free Trial", url: PLAN_LINKS.swing }], [{ text: "⬅️ All Plans", callback_data: "plans" }]], messageThreadId);
     case "pro":
-      return sendMessage(chatId, "<b><u>🔥 DARTH ALGO PRO</u></b>\n\nScalper + Swing together for $29/month.", [[{ text: "Buy Pro", url: CHECKOUT.pro }], [{ text: "⬅️ All Plans", callback_data: "plans" }]], messageThreadId);
+      return sendMessage(chatId, "<b><u>🔥 DARTH ALGO PRO</u></b>\n\nScalper + Swing together for $29/month.\n\n" + PRO_ACCESS_NOTICE, [[{ text: "Review Pro access", url: PLAN_LINKS.pro }], [{ text: "⬅️ All Plans", callback_data: "plans" }]], messageThreadId);
     case "lifetime":
-      return sendMessage(chatId, "<b><u>👑 DARTH ALGO LIFETIME</u></b>\n\nOwn the complete suite for $134.99 one time.", [[{ text: "Buy Lifetime", url: CHECKOUT.lifetime }], [{ text: "⬅️ All Plans", callback_data: "plans" }]], messageThreadId);
+      return sendMessage(chatId, "<b><u>👑 DARTH ALGO LIFETIME</u></b>\n\nOwn the complete suite for $134.99 one time.\n\n" + PRO_ACCESS_NOTICE, [[{ text: "Review Lifetime access", url: PLAN_LINKS.lifetime }], [{ text: "⬅️ All Plans", callback_data: "plans" }]], messageThreadId);
     case "setup":
       return sendMessage(chatId, copy.setup, [[{ text: "View Plans", url: PRICING_URL }], [{ text: "🆘 Still Need Help", callback_data: "support" }], [{ text: "⬅️ Main Menu", callback_data: "menu" }]], messageThreadId);
     case "support":
@@ -457,7 +460,7 @@ async function handleOwnerCommand(message: TelegramMessage) {
     await sendPhoto(
       message.chat.id,
       `${SITE_URL}/api/community/setup-card`,
-      "<b><u>INDICATOR SETUP — PURCHASE TO CHART</u></b>\n\n1. Choose a plan at darthalgo.com/#pricing.\n2. Enter your exact TradingView username at checkout.\n3. Your invite-only access is granted automatically after checkout.\n4. Open TradingView and select Indicators.\n5. Open Invite-only Scripts and add your Darth Algo indicator.\n6. Begin in paper trading while learning the signals.\n\nNever share passwords or login codes. Educational purposes only; trading involves risk.",
+      "<b><u>INDICATOR SETUP — PURCHASE TO CHART</u></b>\n\n1. Choose a plan at darthalgo.com/#pricing.\n2. Enter your exact TradingView username at checkout.\n3. Sign in to TradingView with the same username you entered at checkout.\n4. Open TradingView and select Indicators.\n5. Open Invite-only Scripts and add your Darth Algo indicator.\n6. Begin in paper trading while learning the signals.\n\nNever share passwords or login codes. Educational purposes only; trading involves risk.",
       [[{ text: "Choose Your Indicator", url: PRICING_URL }], [{ text: "Open TradingView", url: "https://www.tradingview.com/chart/" }], [{ text: "Message D.A. Assistant", url: "https://t.me/DarthAlgoAssistantBot" }]],
       message.message_thread_id,
     );
