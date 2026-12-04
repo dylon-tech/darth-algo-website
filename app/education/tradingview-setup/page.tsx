@@ -29,7 +29,7 @@ export default function SetupGuide(){
     <GuideSection id="missing-access" number="04" title="If the tool is missing, ask for help now.">
       <p>Refresh TradingView, confirm you are signed in to the account you supplied at checkout, and check the Invite-only list again. Access is processed from your order and activation may take time. You do not need to wait 24 hours before contacting support.</p>
       <p>Include your <strong className="text-white">checkout email, exact TradingView username, purchased tool, and what you see</strong>. If you attach a screenshot, hide payment information, account balances and unrelated personal details.</p>
-      <Link href="/support" className="product-primary">Get access help →</Link>
+      <Link href="/support#missing-indicator" className="product-primary">Get access help →</Link>
       <div className="rounded-xl border border-white/15 bg-white/[.03] p-5"><h3 className="font-bold text-white">Using the Swing trial?</h3><p className="mt-2 text-sm leading-7">The two-day trial starts at checkout, not when you add the indicator. It continues at $14.99/month unless canceled before it ends. Check your confirmation for your exact timing and billing options. Report unresolved access promptly.</p></div>
       <p className="text-sm leading-7 text-zinc-400">TradingView explains that its subscription plans do not themselves grant access to an author’s invite-only indicator. <a href="https://www.tradingview.com/support/solutions/43000653373-why-cannot-i-use-an-invite-only-indicator/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Read TradingView’s access guidance ↗</a>.</p>
     </GuideSection>

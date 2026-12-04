@@ -1,3 +1,4 @@
+import ProAccessNotice from "../components/pro-access-notice";
 import LifetimeAccessNote from "../components/lifetime-access-note";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -114,6 +115,7 @@ export default function BlackFridayPage() {
                   <div className="mt-6 flex items-end gap-3"><span className="text-3xl font-black text-white">{promoActive ? product.after : product.before}</span>{promoActive && <span className="pb-1 text-sm text-zinc-500 line-through">{product.before}</span>}</div>
                   <p className="mt-2 text-xs leading-5 text-zinc-400">{promoActive ? product.renewal : "Standard monthly price"} · taxes may apply.</p>
                   {promoActive && <p className="mt-5 rounded-lg border border-[#fa506b]/30 bg-[#661b2a]/30 px-4 py-3 text-xs font-bold">Code <strong className="select-all text-rose-200">BLACKFRIDAY25</strong> should appear at checkout. If not, enter it before paying</p>}
+                  {product.name === "Pro" && <ProAccessNotice />}
                   <a href={promoActive ? `${product.href}?prefilled_promo_code=BLACKFRIDAY25` : product.href} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#cc1d39] px-4 text-sm font-bold hover:bg-[#ed3651]">Continue to secure checkout <ArrowRight className="h-4 w-4"/></a>
                 </div>
               </article>
@@ -131,6 +133,7 @@ export default function BlackFridayPage() {
               {promoActive && <p className="mt-5 inline-block rounded-lg border border-[#fa506b]/30 bg-[#661b2a]/30 px-5 py-3 text-sm font-black">Code <span className="select-all text-rose-200">BLACKFRIDAY89</span> should appear at checkout. If not, enter it</p>}
         <LifetimeAccessNote />
               <p className="mt-5 max-w-xl text-sm leading-7 text-zinc-400">Already subscribed monthly? Buying Lifetime does not automatically cancel your existing monthly subscription. Contact support to arrange the transition and avoid additional monthly charges.</p>
+              <ProAccessNotice />
               <a href={promoActive ? "https://buy.stripe.com/6oUcN62KX0WoeuW1k86kg04?prefilled_promo_code=BLACKFRIDAY89" : "https://buy.stripe.com/6oUcN62KX0WoeuW1k86kg04"} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex min-h-12 items-center gap-2 rounded-lg bg-[#cc1d39] px-6 py-3 text-sm font-bold hover:bg-[#ed3651]">Get Lifetime through Stripe <ArrowRight className="h-4 w-4"/></a>
             </div>
             <figure className="overflow-hidden rounded-2xl border border-white/10 bg-[#090b10]">
