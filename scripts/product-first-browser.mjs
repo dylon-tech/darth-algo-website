@@ -96,6 +96,11 @@ try {
         const help = page.getByRole('link', { name: path === '/purchase-success' ? /My tool is missing/ : /Get access help/ });
         assert.equal(await help.getAttribute('href'), '/support#missing-indicator', path + ' direct access help');
       }
+      if (path === '/education/tradingview-setup') {
+        const guide = await page.locator('#add-to-chart').innerText();
+        assert.match(guide, /Darth Algo Buy\/Sell Tool \(Pro\)/);
+        assert.match(guide, /Scalp or Swing mode/);
+      }
       if (path === '/support') {
         const help = page.locator('#missing-indicator');
         const mail = new URL(await help.getByRole('link', { name: 'Email access support' }).getAttribute('href'));
