@@ -1,5 +1,11 @@
 # Darth Algo implementation ledger
 
+## Setup review visibility and read-only readiness — December 4, 2026
+
+DA-SETUP-INBOX-READONLY-20261204-v1; Darth Algo Operations 1.2.0. Connects existing activation evidence to the founder Inbox with legacy-schema compatibility, stable setup-review items, honest expired-trial review and missing-source degradation. Shares client/API ID validation so setup/access deep links survive refresh. Adds an owner-authenticated catalog-only readiness endpoint using a read-only transaction; no initializer, customer values, credentials or provider calls are part of that path.
+
+This independent stage leaves the zero-total trial collector and its migration in draft PR159. It does not make trial capture live or change prices, billing, entitlements, messages, schedules, publishers or spending. See `docs/setup-inbox-readonly-20261204.md` for validation and rollback. Exact local, CI and deployment results must be recorded separately; a source implementation is not a live activation receipt.
+
 ## Owner integrations and generation — November 16, 2026
 
 Adds durable source-bound writing jobs before native rendering; exact reviewed factual copy, immutable source hashes, existing AI budget reservations, manual-edit/version protection and unknown-outcome holds are retained. Custom ideas outside reviewed evidence require source review. Source combinations are finite; this does not establish an unlimited research engine or a live five-day media buffer.

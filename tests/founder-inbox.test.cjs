@@ -49,6 +49,7 @@ const ts = require('typescript');
     assert.equal(api.mapInboxSource('agents',{id:renderJob,department:'content',body:`${renderBody}\nJob: ${renderItem}`}).jobId,null,'Ambiguous Job metadata is not linked');
     await database.exec(fs.readFileSync('app/lib/business-os/schema.ts', 'utf8').match(/export const schema = `([\s\S]*?)`;/)[1]);
     await database.exec(`
+      create table os_subscription_activation (checkout_session_id text primary key,customer_id text,plan_name text,tradingview_username text,status text,created_at timestamptz,last_checked_at timestamptz);
       insert into os_support_conversations(id,provider,provider_thread_id,customer_key,category,status,subject,last_message_at,summary,requires_founder)
       values('00000000-0000-0000-0000-000000000001','gmail','1234567890abcdef','cus_test','support','open','Setup question','2026-01-01T12:00:00Z','How do I add the indicator?',true);
       insert into os_messages(id,department,role,body,created_at) values('00000000-0000-0000-0000-000000000002','content','agent','Saved a complete script. Rendering is not connected.','2026-01-01T13:00:00Z');
