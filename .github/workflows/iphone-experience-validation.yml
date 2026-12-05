@@ -45,6 +45,8 @@ jobs:
         run: npm install --no-save --package-lock=false --ignore-scripts @electric-sql/pglite@0.5.8
       - name: Founder money, calendar, inbox and media safety
         run: |
+          node tests/subscription-activation.test.cjs
+          node tests/subscription-activation-inbox.test.cjs
           node tests/founder-setup-review.test.cjs
           node tests/subscription-activation-readiness.test.cjs
           node tests/founder-finance.test.cjs
