@@ -20,7 +20,7 @@ export default function SetupGuide(){
     <GuideSection id="add-to-chart" number="02" title="Open your invite-only scripts.">
       <p>After access is active, open a TradingView chart in the same account. Select <strong className="text-white">Indicators</strong>, then <strong className="text-white">Invite-only scripts</strong> (sometimes labeled Invite-only). Select the Darth Algo tool included in your order.</p>
       <GuideFigure src="/guides/tradingview-invite-only.png" alt="TradingView Indicators dialog with Invite-only selected and Darth Algo Buy/Sell (Swing) Tool visible" width={1363} height={936} focus="invite" caption={<>Recorded Darth Algo interface from November 11, 2026. This example shows Swing in the invite-only list; it does not confirm access on your account.</>} />
-      <p>Check the indicator name on your chart. Swing, Scalper and Pro have different purposes; the guide and example you follow should match the tool you loaded.</p>
+      <p><strong className="text-white">Already have Pro access?</strong> Look for <strong className="text-white">Darth Algo Buy/Sell Tool (Pro)</strong> in Invite-only scripts. Add that single indicator to your chart, then open its settings to choose Scalp or Swing mode. Both modes use the same invitation.</p>
     </GuideSection>
     <GuideSection id="first-view" number="03" title="Make one clear first view.">
       <ol className="list-decimal space-y-3 pl-5"><li>Choose the market and timeframe you intend to review.</li><li>Open the indicator settings and read the labels in your version. Change one display option at a time.</li><li>Keep the candles, trend context, signal and marked levels readable together.</li><li>Use a recorded example or paper practice to learn the display before making a trading decision.</li></ol>
@@ -29,7 +29,7 @@ export default function SetupGuide(){
     <GuideSection id="missing-access" number="04" title="If the tool is missing, ask for help now.">
       <p>Refresh TradingView, confirm you are signed in to the account you supplied at checkout, and check the Invite-only list again. Access is processed from your order and activation may take time. You do not need to wait 24 hours before contacting support.</p>
       <p>Include your <strong className="text-white">checkout email, exact TradingView username, purchased tool, and what you see</strong>. If you attach a screenshot, hide payment information, account balances and unrelated personal details.</p>
-      <Link href="/support" className="product-primary">Get access help →</Link>
+      <Link href="/support#missing-indicator" className="product-primary">Get access help →</Link>
       <div className="rounded-xl border border-white/15 bg-white/[.03] p-5"><h3 className="font-bold text-white">Using the Swing trial?</h3><p className="mt-2 text-sm leading-7">The two-day trial starts at checkout, not when you add the indicator. It continues at $14.99/month unless canceled before it ends. Check your confirmation for your exact timing and billing options. Report unresolved access promptly.</p></div>
       <p className="text-sm leading-7 text-zinc-400">TradingView explains that its subscription plans do not themselves grant access to an author’s invite-only indicator. <a href="https://www.tradingview.com/support/solutions/43000653373-why-cannot-i-use-an-invite-only-indicator/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Read TradingView’s access guidance ↗</a>.</p>
     </GuideSection>

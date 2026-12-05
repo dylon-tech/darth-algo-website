@@ -1,5 +1,9 @@
 # Darth Algo implementation ledger
 
+## Missing-indicator support after checkout — December 4, 2026
+
+DA-ACCESS-HELP-20261204-v1 · Darth Algo Operations 1.2.0. Purchase confirmation and the visual setup guide now link to the missing-indicator section on Support. Its email action opens an editable message prompting for the checkout email, correct TradingView username, plan, and missing tool. The address is also visible for manual email. Checkout instructions cover a Swing trial without implying a payment must clear first. A shared availability notice before the website’s Pro and Lifetime payment links asks buyers to wait while TradingView cannot accept new users for the Pro indicator. Remove the notice after authorized Pro capacity is verified and the purchase-to-access path is checked. The purchase survey, billing and fulfillment paths are unchanged. Verify the rendered links, fragment and email fields without sending a message. Deployment and outcome receipts belong in the release and owner records.
+
 ## Walkthrough entry and trial path — December 4, 2026
 
 DA-WALKTHROUGH-ENTRY-20261204-v1; Darth Algo Operations 1.2.0. Adds a compact free recorded-Swing walkthrough card before the link hub's existing product cards and moves the existing Swing trial/setup section directly after the interactive walkthrough. Retains products, checkout destinations, prices, terms, support/setup links, disclosures and attribution. Corrects the link hub's access wording to “Access is processed using your exact TradingView username.”

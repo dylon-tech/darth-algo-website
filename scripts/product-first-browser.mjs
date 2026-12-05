@@ -8,7 +8,7 @@ const server = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'star
   stdio: 'inherit', env: { ...process.env, DATABASE_URL: '', AI_OS_ENABLED: 'false', AI_OS_AI_ENABLED: 'false', AI_OS_AUTONOMY_ENABLED: 'false' },
 });
 const guideRoutes = ['/education/tradingview-setup', '/education/read-swing-chart', '/education/tradingview-alerts'];
-const routes = ['/', '/alternatives', '/compare', '/products/scalper', '/products/swing', '/products/pro', '/links', '/education', ...guideRoutes, '/indicators', '/start', '/community', '/affiliates', '/about-darth-algo', '/support'];
+const routes = ['/', '/alternatives', '/compare', '/products/scalper', '/products/swing', '/products/pro', '/links', '/education', ...guideRoutes, '/indicators', '/start', '/community', '/affiliates', '/about-darth-algo', '/support', '/black-friday', '/purchase-success'];
 const checkoutPaths = { scalper: '/14AfZi4T5fRidqS2oc6kg03', swing: '/28EcN699l8oQ9aC5Ao6kg02', pro: '/4gM8wQfxJ6gI1IabYM6kg05' };
 const errors = [], checks = [], diagnostics = [];
 let browser;
@@ -76,6 +76,41 @@ try {
         await page.keyboard.press('Escape');
         assert.equal(await page.getByRole('dialog').count(), 0);
         assert.ok(await expand.evaluate(el => el === document.activeElement), 'Native dialog restores focus');
+      }
+      const proCheckoutCount = {
+        '/': 2, '/products/pro': 2, '/black-friday': 2, '/alternatives': 1, '/links': 1, '/indicators': 1,
+      }[path] ?? 0;
+      const notices = page.getByRole('complementary', { name: 'Pro access availability' });
+      const affectedCheckouts = page.locator('a[href*="/4gM8wQfxJ6gI1IabYM6kg05"], a[href*="/6oUcN62KX0WoeuW1k86kg04"]');
+      assert.equal(await notices.count(), proCheckoutCount, path + ' Pro availability notices');
+      assert.equal(await affectedCheckouts.count(), proCheckoutCount, path + ' unchanged Pro/Lifetime links');
+      for (let i = 0; i < proCheckoutCount; i++) {
+        const notice = notices.nth(i);
+        assert.ok(await notice.isVisible(), path + ' visible availability notice');
+        assert.equal(await notice.getByRole('link', { name: 'Get access help' }).getAttribute('href'), '/support#missing-indicator');
+        const anchor = await affectedCheckouts.nth(i).elementHandle();
+        assert.ok(await notice.evaluate((el, checkout) => !!(el.compareDocumentPosition(checkout) & Node.DOCUMENT_POSITION_FOLLOWING), anchor), path + ' notice before checkout');
+        await anchor.dispose();
+      }
+      if (path === '/purchase-success' || path === '/education/tradingview-setup') {
+        const help = page.getByRole('link', { name: path === '/purchase-success' ? /My tool is missing/ : /Get access help/ });
+        assert.equal(await help.getAttribute('href'), '/support#missing-indicator', path + ' direct access help');
+      }
+      if (path === '/education/tradingview-setup') {
+        const guide = await page.locator('#add-to-chart').innerText();
+        assert.match(guide, /Darth Algo Buy\/Sell Tool \(Pro\)/);
+        assert.match(guide, /Scalp or Swing mode/);
+      }
+      if (path === '/support') {
+        const help = page.locator('#missing-indicator');
+        const mail = new URL(await help.getByRole('link', { name: 'Email access support' }).getAttribute('href'));
+        assert.equal(mail.protocol, 'mailto:');
+        assert.ok((await help.textContent()).includes(mail.pathname), 'Visible fallback support address');
+        assert.match(mail.searchParams.get('subject'), /Missing Darth Algo indicator/);
+        const body = mail.searchParams.get('body');
+        for (const field of ['Checkout email', 'TradingView username', 'Plan or tool purchased', 'Which indicator is missing']) {
+          assert.ok(body.includes(field), 'Access-support prompt ' + field);
+        }
       }
       if (path.startsWith('/products/')) {
         const slug = path.split('/').pop();

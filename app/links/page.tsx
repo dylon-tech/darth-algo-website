@@ -16,6 +16,7 @@ import {
   Zap,
 } from "lucide-react";
 import LinkActions from "./link-actions";
+import ProAccessNotice from "../components/pro-access-notice";
 import { getCheckoutLink, products } from "../lib/products";
 
 import "./market-scene.css";
@@ -106,6 +107,7 @@ export default function LinksPage() {
               <div className="shrink-0 text-right"><strong className="text-3xl font-black text-white">{products.pro.price}</strong><span className="block text-xs text-zinc-300">/ month</span></div>
             </div>
             <p className="mt-3 text-sm leading-6 text-zinc-300">Both tools. One subscription. $4.98/month less than buying both separately.</p>
+            <ProAccessNotice />
             <a href={getCheckoutLink("pro")} className="hub-primary-cta mt-5 flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-red-600 px-5 text-base font-bold text-white transition hover:bg-red-500">
               <CreditCard className="h-4 w-4" /> Get Pro — $29/month <ArrowUpRight className="h-4 w-4" />
             </a>
