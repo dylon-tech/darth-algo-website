@@ -4,6 +4,7 @@ import SiteHeader from "../components/site-header";
 import SiteFooter from "../components/site-footer";
 import TradingViewUsernameHelp from "../components/tradingview-username-help";
 import { db } from "../lib/affiliate-db";
+import ProAccessNotice from "../components/pro-access-notice";
 import { productList, getCheckoutLink } from "../lib/products";
 import ProductSpotlight from "../components/product-spotlight";
 import ProductGallery from "./product-gallery";
@@ -29,7 +30,9 @@ export default async function IndicatorCatalog() {
             <div className="flex items-center justify-between gap-3 px-5 py-4"><span className={"text-xs font-bold uppercase tracking-wider " + accents[product.color]}>{product.mode}</span><span className="text-[10px] uppercase tracking-wider text-zinc-500">0{index + 1}</span></div>
             <ProductGallery product={product} priority={index === 0} />
             <div className="flex flex-1 flex-col p-6"><div className="flex items-center justify-between gap-2"><h3 className="font-display text-3xl font-bold">{product.shortName}</h3>{product.slug === "pro" && <span className="rounded-full border border-pro/30 bg-pro/10 px-3 py-1 text-[10px] font-bold uppercase text-pro">Both tools</span>}</div><p className="mt-3 min-h-12 text-sm leading-6 text-zinc-400">{product.summary}</p><ul className="my-6 space-y-3">{product.features.slice(0, 4).map(feature => <li key={feature} className="flex items-start gap-2 text-sm text-zinc-300"><Check size={15} className={"mt-0.5 shrink-0 " + accents[product.color]} />{feature}</li>)}</ul>
-              <div className="mt-auto border-t border-white/10 pt-5"><p><span className="text-3xl font-bold">{product.price}</span><span className="ml-2 text-sm text-zinc-500">/ month</span></p><p className="mt-2 min-h-10 text-xs leading-5 text-zinc-400">{product.slug === "swing" ? "2 days free, then " + product.price + "/month unless canceled." : "Monthly subscription · TradingView invite-only access."}</p><a href={getCheckoutLink(product.slug)} className={"mt-5 flex min-h-12 items-center justify-center gap-2 rounded-md px-4 text-sm font-bold text-white transition " + buttons[product.color]}>{product.slug === "swing" ? "Start 2-day free trial" : "Get " + product.shortName + " access"}<ArrowRight size={16} /></a><Link href={"/products/" + product.slug} className="mt-3 flex min-h-10 items-center justify-center text-xs font-semibold text-zinc-400 hover:text-white">Explore all features →</Link></div>
+              <div className="mt-auto border-t border-white/10 pt-5"><p><span className="text-3xl font-bold">{product.price}</span><span className="ml-2 text-sm text-zinc-500">/ month</span></p><p className="mt-2 min-h-10 text-xs leading-5 text-zinc-400">{product.slug === "swing" ? "2 days free, then " + product.price + "/month unless canceled." : "Monthly subscription · TradingView invite-only access."}</p>
+                {product.slug === "pro" && <ProAccessNotice />}
+                <a href={getCheckoutLink(product.slug)} className={"mt-5 flex min-h-12 items-center justify-center gap-2 rounded-md px-4 text-sm font-bold text-white transition " + buttons[product.color]}>{product.slug === "swing" ? "Start 2-day free trial" : "Get " + product.shortName + " access"}<ArrowRight size={16} /></a><Link href={"/products/" + product.slug} className="mt-3 flex min-h-10 items-center justify-center text-xs font-semibold text-zinc-400 hover:text-white">Explore all features →</Link></div>
             </div>
           </article>)}
         </div>

@@ -101,12 +101,12 @@ export default function PurchaseSurvey({ sessionId }: { sessionId: string }) {
               <h2 id="access-next-steps" className="text-2xl font-bold">Get your tool on the chart</h2>
               <ol className="mt-5 list-decimal space-y-4 pl-5 text-sm leading-7 text-zinc-300">
                 <li>Check your Stripe confirmation and the TradingView username you entered at checkout.</li>
-                <li>After payment is confirmed, access is processed using the TradingView username provided at checkout. Activation may take time. If your tool is missing, refresh TradingView, confirm you are signed in to the correct account, and contact support so we can check your order and access status.</li>
-                <li>Open TradingView → Indicators → Invite-only scripts. Add your Darth Algo tool.</li>
+                <li>Sign in to TradingView with that same username. Access is processed after checkout, including when your Swing trial starts.</li>
+                <li>Open a chart and choose Indicators → Invite-only scripts. Add your tool when it appears. If it is missing after a refresh, contact access support below.</li>
               </ol>
               <p className="mt-4 text-sm leading-6 text-zinc-400">If you chose the Swing trial, its two days start at checkout, not at activation. Check the timing in your checkout confirmation.</p>
               <Link href="/education/tradingview-setup" className="mt-5 inline-flex min-h-12 items-center justify-center rounded-md bg-ember px-5 font-bold text-white">Set up my indicator <ArrowRight className="ml-2 h-4 w-4" /></Link>
-              <Link href="/support" className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-white underline underline-offset-4">My tool is missing — get access help</Link>
+              <Link href="/support#missing-indicator" className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-white underline underline-offset-4">My tool is missing — get access help</Link>
             </section>
             <div className="mt-8 flex items-start gap-3 border-t border-white/10 pt-6 text-sm leading-6 text-zinc-600">
               <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-ember" />
@@ -120,7 +120,7 @@ export default function PurchaseSurvey({ sessionId }: { sessionId: string }) {
                 <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-emerald-500/10 text-emerald-400"><Check className="h-6 w-6" /></span>
                 <h2 className="mt-6 font-display text-4xl font-black">Thank you.</h2>
                 <p className="mx-auto mt-3 max-w-lg text-sm leading-7 text-zinc-500">Your feedback is now attached to your purchase. We will use it to make Darth Algo sharper for the traders who use it.</p>
-                <Link href="/start#setup-title-details" className="mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-ember px-6 text-sm font-extrabold text-white shadow-glow">Open the setup guide <ArrowRight className="h-4 w-4" /></Link>
+                <Link href="/education/tradingview-setup" className="mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-ember px-6 text-sm font-extrabold text-white shadow-glow">Open the setup guide <ArrowRight className="h-4 w-4" /></Link>
               </div>
             ) : (
               <form onSubmit={handleSubmit}>
@@ -162,7 +162,7 @@ export default function PurchaseSurvey({ sessionId }: { sessionId: string }) {
                   {errorMessage && <p role="alert" className="mt-5 border-l-2 border-ember bg-ember/[0.06] px-4 py-3 text-sm text-red-200">{errorMessage}</p>}
 
                   <div className="mt-7 flex flex-col-reverse gap-3 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
-                    <Link href="/start#setup-title-details" className="text-center text-sm font-bold text-zinc-300 transition hover:text-white">Skip to setup</Link>
+                    <Link href="/education/tradingview-setup" className="text-center text-sm font-bold text-zinc-300 transition hover:text-white">Skip to setup</Link>
                     <button type="submit" disabled={status === "submitting"} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-ember px-6 text-sm font-extrabold text-white shadow-glow transition hover:bg-red-500 disabled:cursor-wait disabled:opacity-60">
                       {status === "submitting" ? "Saving response..." : "Send feedback"}<ArrowRight className="h-4 w-4" />
                     </button>

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import ProAccessNotice from "../../components/pro-access-notice";
 import ProductSpotlight from "../../components/product-spotlight";
 import SiteFooter from "../../components/site-footer";
 import SiteHeader from "../../components/site-header";
@@ -60,6 +61,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       <ProductSpotlight product={product.slug} actionsFirst={product.slug === "swing"} eyebrow={product.name}
         title={{ scalper: "Keep pace. Keep your plan.", swing: "See beyond the next candle.", pro: "Two trading styles. One Pro." }[product.slug]}
         description={{ scalper: "Short-term signals, trend context and planned levels for your active sessions.", swing: "Broader trend context, selective signals and a visible plan for the bigger move.", pro: "Scalper for the session. Swing for the broader move. Get both in one subscription." }[product.slug]}>
+        {product.slug === "pro" && <ProAccessNotice />}
         {checkout && <a href={checkout} className="product-primary">{product.slug === "swing" ? "Start 2-Day Free Trial" : `Get ${product.shortName} Access`} <ArrowRight size={17} /></a>}
         <Link href={product.slug === "swing" ? "/start" : "/compare"} className="product-secondary">{product.slug === "swing" ? "See the chart walkthrough" : "Compare the tools"}</Link>
         <p className="product-terms">{product.price} {product.cadence}. {product.slug === "swing" && "Trial starts at checkout; continues monthly unless canceled. "}Access is processed using your exact TradingView username. <Link href="/education/tradingview-setup" className="underline underline-offset-4">See the setup guide</Link>.</p>
@@ -148,6 +150,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <p className={`font-mono text-[10px] font-bold uppercase ${styles.text}`}>Choose your access</p>
           <h2 className="mt-4 text-balance font-display text-4xl font-black sm:text-6xl">Trade with structure, not emotion.</h2>
           <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-zinc-400">{product.shortName}: {product.price} {product.cadence}. Access is processed using your exact TradingView username. <Link href="/support" className="underline underline-offset-4">See setup steps and get access help</Link>.</p>
+          {product.slug === "pro" && <ProAccessNotice />}
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             {checkout && <a href={checkout} className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-7 text-sm font-extrabold text-white transition ${styles.button} ${styles.glow}`}>{product.slug === "swing" ? "Start 2-Day Free Trial" : `Get ${product.shortName} Access`}<ArrowRight className="h-4 w-4" /></a>}
             <Link href="/compare" className="inline-flex min-h-12 items-center justify-center rounded-md border border-white/15 px-6 text-sm font-bold text-white">Compare the tools</Link>

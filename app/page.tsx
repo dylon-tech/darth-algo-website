@@ -1,4 +1,5 @@
 "use client";
+import ProAccessNotice from "./components/pro-access-notice";
 import LifetimeAccessNote from "./components/lifetime-access-note";
 
 import Image from "next/image";
@@ -1029,6 +1030,7 @@ export default function Home() {
                   <ul className="flex-1 space-y-3.5">
                     {plan.includes.map((item) => <li key={item} className="flex gap-3 text-sm leading-6 text-zinc-300"><Check className={`mt-1 h-4 w-4 shrink-0 ${accent}`} />{item}</li>)}
                   </ul>
+                  {(isPro || plan.id === "lifetime") && <ProAccessNotice />}
                   {checkoutHref ? (
                     <a href={checkoutHref} className={`mt-8 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md px-5 text-sm font-extrabold text-white transition ${plan.featured ? "bg-ember shadow-glow hover:bg-red-500" : isPro ? "bg-pro hover:bg-violet-500" : isSwing ? "bg-swing hover:bg-blue-500" : "bg-scalp hover:bg-orange-400"}`}>{plan.button}<ArrowRight className="h-4 w-4" /></a>
                   ) : (
