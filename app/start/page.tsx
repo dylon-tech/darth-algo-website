@@ -4,6 +4,7 @@ import SiteHeader from "../components/site-header";
 import SiteFooter from "../components/site-footer";
 import { normalizeCampaign, normalizeGrowthSource } from "../lib/growth-db";
 import ChartWalkthrough from "./chart-walkthrough";
+import { walkthroughHref } from "../lib/walkthrough-campaign";
 
 export const metadata: Metadata = {
   title: "Read Your Chart: Free Darth Algo Walkthrough",
@@ -32,7 +33,7 @@ export default async function StartPage({ searchParams }: { searchParams: Promis
         </div>
         <ChartWalkthrough />
         <section aria-labelledby="setup-title" className="mt-12 grid gap-8 lg:grid-cols-2">
-          <div><h2 id="setup-title" className="text-2xl font-bold">Want to try the tool?</h2><p className="mt-4 text-base leading-7 text-zinc-300">Swing offers a two-day trial, then $14.99/month unless canceled. The trial starts at checkout. Access is processed using your exact TradingView username. <Link href="/support" className="underline underline-offset-4">Get setup and access help</Link>.</p><Link href="/products/swing" className="mt-5 inline-flex min-h-12 items-center rounded-lg bg-ember px-5 text-base font-bold hover:bg-red-500">Review the Swing trial →</Link></div>
+          <div><h2 id="setup-title" className="text-2xl font-bold">Want to try the tool?</h2><p className="mt-4 text-base leading-7 text-zinc-300">Swing offers a two-day trial, then $14.99/month unless canceled. The trial starts at checkout. Access is processed using your exact TradingView username. <Link href="/support" className="underline underline-offset-4">Get setup and access help</Link>.</p><Link href={walkthroughHref("/products/swing", params)} className="mt-5 inline-flex min-h-12 items-center rounded-lg bg-ember px-5 text-base font-bold hover:bg-red-500">Review the Swing trial →</Link></div>
           <div><h2 id="setup-title-details" className="text-2xl font-bold">Already have access?</h2><ol aria-labelledby="setup-title-details" className="mt-4 list-inside list-decimal space-y-2 text-base leading-7 text-zinc-300"><li>Open your TradingView chart.</li><li>Open Indicators, then Invite-only scripts.</li><li>Add your Darth Algo tool and review its settings.</li></ol><Link href="/education/tradingview-setup" className="mt-5 inline-flex min-h-12 items-center text-base font-semibold text-blue-200 underline underline-offset-4">Follow the visual setup guide →</Link></div>
         </section>
         <section aria-labelledby="checklist-title" className="mt-12 grid gap-8 border-y border-white/10 py-10 lg:grid-cols-2">
