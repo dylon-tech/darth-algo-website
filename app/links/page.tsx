@@ -18,6 +18,7 @@ import {
 import LinkActions from "./link-actions";
 import ProAccessNotice from "../components/pro-access-notice";
 import { getCheckoutLink, products } from "../lib/products";
+import { walkthroughHref } from "../lib/walkthrough-campaign";
 
 import "./market-scene.css";
 
@@ -40,7 +41,10 @@ const secondaryLinks = [
   { title: "DarthAlgo.com", href: "/", icon: Zap },
 ] as const;
 
-export default function LinksPage() {
+type Params = Record<string, string | string[] | undefined>;
+
+export default async function LinksPage({ searchParams }: { searchParams: Promise<Params> }) {
+  const startHref = walkthroughHref("/start", await searchParams);
   return (
     <main id="main-content" className="links-market-hub relative min-h-screen overflow-hidden bg-[#07090d] px-4 py-4 text-white sm:py-8">
 
@@ -79,7 +83,7 @@ export default function LinksPage() {
           <p className="text-xs font-bold tracking-wide text-red-300">Free walkthrough · No signup needed</p>
           <h2 id="walkthrough-entry-title" className="font-display mt-2 text-2xl font-black leading-tight">Read a real Swing chart.</h2>
           <p className="mt-3 text-sm leading-6 text-zinc-300">Explore context, the stop and two targets on a recorded Darth Algo example.</p>
-          <Link href="/start" className="mt-4 flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-red-600 px-4 text-sm font-bold text-white transition hover:bg-red-500">
+          <Link href={startHref} className="mt-4 flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-red-600 px-4 text-sm font-bold text-white transition hover:bg-red-500">
             Start the free walkthrough <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0" />
           </Link>
         </section>
@@ -113,7 +117,7 @@ export default function LinksPage() {
             </a>
             <p className="mt-3 text-center text-xs leading-5 text-zinc-300">Billed monthly. Cancel anytime. Applicable tax may be added at checkout.</p>
             <p className="mt-2 text-center text-xs leading-5 text-zinc-400">Access is processed using your exact TradingView username.</p>
-            <Link href="/start" className="mt-3 flex min-h-11 items-center justify-center text-sm font-semibold text-white underline underline-offset-4">Try the free chart walkthrough first</Link>
+            <Link href={startHref} className="mt-3 flex min-h-11 items-center justify-center text-sm font-semibold text-white underline underline-offset-4">Try the free chart walkthrough first</Link>
             <p className="mt-2 text-center text-xs leading-5 text-zinc-400">Already subscribed? <Link href="/support" className="text-zinc-200 underline underline-offset-4">Ask about switching plans</Link> before starting another subscription.</p>
           </div>
         </section>
