@@ -10,6 +10,16 @@ DA-WALKTHROUGH-ENTRY-20261204-v1; Darth Algo Operations 1.2.0. Adds a compact fr
 
 See `docs/walkthrough-entry-20261204.md` for bounded validation, release and rollback. Prepared implementation, passing checks, production deployment and customer outcomes remain separate evidence; this entry claims no measured acquisition lift.
 
+## Trial checkout to setup review — December 4, 2026
+
+DA-TRIAL-SETUP-20261204-v1; Darth Algo Operations 1.2.0. Continues draft PR159's verified zero-total Swing trial capture and connects historical checkout evidence to the existing founder Inbox. One checkout has one stable setup-review item; duplicates do not reset unread time. Trials remain zero revenue, expired trial records require a fresh billing/access check, and canceled/verified items leave the active setup queue. Client/API ID validation is shared, including existing access-request deep links.
+
+Inbox GET supports the old paid-only schema and reports missing storage as partial coverage without schema writes, Stripe calls or sends. The existing schema migration now has transaction-local lock and statement timeouts. Preserve production role/constraint/size checks before release; inactive Supabase projects are not the application database. The exact readiness SQL, application-only rollback and genuine-event acceptance are in `docs/trial-setup-automation-20261204.md`.
+
+Local isolated policy, SQL migration, capture-to-Inbox and existing Inbox/finance/access/review checks pass with mocked Stripe and a PGlite advisory-lock stub. Typecheck, changed-file lint and production build pass locally with existing unrelated warnings. A reproduced concurrent checkout/cancellation race is corrected by per-subscription transaction locking and protected current-subscription reads; both race orders pass locally. Exact CI and production receipts remain separate release gates. No customer message, access grant, billing change, production mutation or observed live trial event is claimed by this entry.
+
+PR159 now incorporates main `44af1fe4fb11eb039e5666f781d7b6bc81c7621d`, which merged the independent read-only stage through PR163. Both stage1 regression suites remain in CI alongside both trial capture suites. The readiness endpoint, shared Inbox projection and stage1 tests are preserved unchanged. PR159 remains draft and held for authenticated production catalog/ownership review; this carry-forward does not release the collector or run a migration.
+
 ## Setup review visibility and read-only readiness — December 4, 2026
 
 DA-SETUP-INBOX-READONLY-20261204-v1; Darth Algo Operations 1.2.0. Connects existing activation evidence to the founder Inbox with legacy-schema compatibility, stable setup-review items, honest expired-trial review and missing-source degradation. Shares client/API ID validation so setup/access deep links survive refresh. Adds an owner-authenticated catalog-only readiness endpoint using a read-only transaction; no initializer, customer values, credentials or provider calls are part of that path.
